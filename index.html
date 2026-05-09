@@ -14,15 +14,12 @@
   --red:#f87171; --yellow:#fbbf24; --purple:#a78bfa;
   --text:#e2e8f0; --text2:#94a3b8; --text3:#64748b;
   --bt:#00b4d8; --auto:#00e676;
-  --kw:#ff7b72; --fn:#d2a8ff; --str:#a5d6ff; --num:#79c0ff;
-  --cm:#6e7681; --tp:#ffa657;
   --r:10px; --rl:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden}
 
-/* LAYOUT */
 .layout{display:flex;min-height:100vh}
 .sidebar{width:264px;background:var(--surf);border-right:1px solid var(--bdr);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
 .sb-head{padding:18px 16px 14px;border-bottom:1px solid var(--bdr)}
@@ -59,23 +56,22 @@ body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-ser
 .score-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* MODULE PAGES */
-.mod-page{display:none;padding:28px;max-width:860px;animation:fadeUp .22s ease}
+.mod-page{display:none;padding:28px;max-width:880px;animation:fadeUp .22s ease}
 .mod-page.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .mod-tag{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--green);letter-spacing:.12em;margin-bottom:7px}
 .mod-title{font-size:24px;font-weight:700;color:#fff;margin-bottom:7px;line-height:1.2}
-.mod-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:22px;max-width:620px}
+.mod-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:22px;max-width:640px}
 
-/* TABS */
-.tabs{display:flex;gap:3px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rl);padding:4px;width:fit-content;margin-bottom:20px}
-.tab{padding:7px 16px;border-radius:8px;border:none;background:transparent;color:var(--text2);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;transition:all .12s}
+.tabs{display:flex;gap:3px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rl);padding:4px;width:fit-content;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:7px 15px;border-radius:8px;border:none;background:transparent;color:var(--text2);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;transition:all .12s}
 .tab:hover{color:var(--text);background:var(--surf2)}
 .tab.active{background:var(--surf2);color:var(--text);border:1px solid var(--bdr2)}
+.tab.taller-tab{color:var(--yellow)}
+.tab.taller-tab.active{background:rgba(251,191,36,.1);color:var(--yellow);border-color:rgba(251,191,36,.3)}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
 
-/* ROUTE SPLIT */
 .route-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
 .route-block{border-radius:var(--rl);padding:14px 16px;border:1px solid}
 .route-block.bt{background:rgba(0,180,216,.04);border-color:rgba(0,180,216,.2)}
@@ -88,9 +84,8 @@ body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-ser
 .rb-text{font-size:13px;color:var(--text2);line-height:1.65}
 .rb-text code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--surf2);color:var(--orange);padding:1px 5px;border-radius:3px}
 
-/* CARDS */
 .card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rl);padding:14px 18px;margin-bottom:12px}
-.card-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:5px}
+.card-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:8px}
 .card p{font-size:13.5px;color:var(--text2);line-height:1.7}
 .card p+p{margin-top:7px}
 .card code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf2);color:var(--orange);padding:1px 5px;border-radius:3px}
@@ -99,8 +94,9 @@ body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-ser
 .callout code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf2);color:var(--orange);padding:1px 5px;border-radius:3px}
 .callout.green{background:rgba(0,230,118,.05);border-color:rgba(0,230,118,.2);border-left-color:var(--green)}
 .callout.green strong{color:var(--green)}
+.callout.yellow{background:rgba(251,191,36,.05);border-color:rgba(251,191,36,.2);border-left-color:var(--yellow)}
+.callout.yellow strong{color:var(--yellow)}
 
-/* TYPE GRIDS */
 .tgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
 .tgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
 .tgrid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
@@ -111,7 +107,6 @@ body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-ser
 .tc-desc{font-size:11.5px;color:var(--text3);line-height:1.4}
 .tc-ex{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--orange);margin-top:6px}
 
-/* CODE BLOCKS */
 .cw{background:#0d1117;border:1px solid rgba(255,255,255,.06);border-radius:var(--rl);overflow:hidden;margin:12px 0}
 .ch{background:#161b22;border-bottom:1px solid rgba(255,255,255,.05);padding:7px 14px;display:flex;align-items:center;justify-content:space-between}
 .cf{font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--text3)}
@@ -122,7 +117,6 @@ body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-ser
 .kw{color:#ff7b72} .fn{color:#d2a8ff} .str{color:#a5d6ff} .num{color:#79c0ff}
 .cm{color:#6e7681;font-style:italic} .tp{color:#ffa657} .op{color:#ff9e64}
 
-/* TABLE */
 .tw{overflow-x:auto;margin:12px 0;border-radius:var(--rl);border:1px solid var(--bdr)}
 table{width:100%;border-collapse:collapse}
 th{background:var(--surf2);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--text3);text-align:left;padding:9px 12px;border-bottom:1px solid var(--bdr);font-family:'JetBrains Mono',monospace}
@@ -131,12 +125,10 @@ tr:last-child td{border-bottom:none}
 tr:hover td{background:rgba(255,255,255,.02)}
 td.bt{color:var(--bt)} td.auto{color:var(--auto)}
 
-/* DIVIDER & SECTION */
 hr.div{border:none;border-top:1px solid var(--bdr);margin:20px 0}
 .sec{font-size:12.5px;font-weight:600;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .sec::after{content:'';flex:1;height:1px;background:var(--bdr)}
 
-/* INTERACTIVE */
 .sim-wrap{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rl);padding:16px 18px;margin:12px 0}
 .sim-title{font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;margin-bottom:14px}
 .sim-title.bt{color:var(--bt)} .sim-title.auto{color:var(--auto)}
@@ -158,12 +150,9 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
 .m-track{height:7px;background:var(--surf);border-radius:4px;overflow:hidden;margin-bottom:4px}
 .m-fill{height:100%;border-radius:4px;transition:width .3s,background .3s}
 .m-lbl{font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace}
-
-/* ROBOT VISUAL */
 .robot-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0}
-.r-body{width:56px;height:46px;background:var(--surf2);border:2px solid var(--bdr2);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:border-color .25s,transform .25s}
-.r-body.stop{border-color:var(--red)}
-.r-body.patrol{border-color:var(--yellow)}
+.r-body{width:56px;height:46px;background:var(--surf2);border:2px solid var(--bdr2);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:border-color .25s}
+.r-body.stop{border-color:var(--red)} .r-body.patrol{border-color:var(--yellow)}
 .r-body.attack{border-color:var(--green);animation:atk .35s}
 .r-body.turn{border-color:var(--purple);animation:spin-r .6s linear infinite}
 @keyframes atk{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
@@ -175,16 +164,12 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
 .r-wheel.spin{animation:wspin .4s linear infinite} .r-wheel.fast{animation:wspin .15s linear infinite}
 @keyframes wspin{from{transform:rotateX(0)}to{transform:rotateX(360deg)}}
 .r-caption{font-size:11px;color:var(--text3);text-align:center;font-family:'JetBrains Mono',monospace}
-
-/* BT BUTTONS */
 .bt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
 .bt-btn{padding:10px 5px;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);color:var(--text2);font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;cursor:pointer;text-align:center;transition:all .12s;user-select:none}
 .bt-btn:hover{border-color:var(--bt);color:var(--bt);background:rgba(0,180,216,.08)}
 .bt-btn.pressed{border-color:var(--bt);color:var(--bt);background:rgba(0,180,216,.18);transform:scale(.95)}
 .bt-empty{visibility:hidden}
 .bt-output{background:#0d1117;border-radius:var(--r);padding:10px 13px;font-size:12.5px;font-family:'JetBrains Mono',monospace;color:var(--bt);min-height:60px;border:1px solid rgba(255,255,255,.05);margin-top:10px;white-space:pre-wrap}
-
-/* GO TOGGLE */
 .go-row{display:flex;align-items:center;gap:12px;margin:10px 0}
 .go-lbl{font-size:13px;color:var(--text2)}
 .toggle{position:relative;width:44px;height:24px;cursor:pointer;flex-shrink:0}
@@ -196,16 +181,17 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
 .go-status{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--red)}
 .go-status.on{color:var(--green)}
 
-/* EDITOR */
 .ed-wrap{border:1px solid var(--bdr);border-radius:var(--rl);overflow:hidden;margin:14px 0}
-.ed-bar{background:#161b22;border-bottom:1px solid rgba(255,255,255,.05);padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+.ed-bar{background:#161b22;border-bottom:1px solid rgba(255,255,255,.05);padding:7px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .ed-file{font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--text3)}
-.ed-actions{display:flex;gap:6px;align-items:center}
+.ed-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .btn-run{padding:6px 16px;background:var(--green);color:#000;border:none;border-radius:6px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;transition:all .12s}
 .btn-run:hover{background:#00ff88;transform:translateY(-1px)}
 .btn-run:disabled{background:var(--surf3);color:var(--text3);cursor:not-allowed;transform:none}
 .btn-rst{padding:5px 11px;background:transparent;border:1px solid var(--bdr2);border-radius:6px;color:var(--text3);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;transition:all .12s}
 .btn-rst:hover{color:var(--text);border-color:var(--text3)}
+.btn-sol{padding:5px 11px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-radius:6px;color:var(--yellow);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;transition:all .12s}
+.btn-sol:hover{background:rgba(251,191,36,.2);border-color:var(--yellow)}
 .ed-code{display:block;width:100%;background:#0d1117;color:#e6edf3;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;padding:14px 18px;border:none;outline:none;resize:vertical;min-height:200px;tab-size:4;white-space:pre;overflow:auto}
 .ed-stdin{background:#111827;border-top:1px solid rgba(255,255,255,.04);padding:7px 13px;display:flex;align-items:center;gap:9px}
 .stdin-lbl{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3);white-space:nowrap}
@@ -218,12 +204,38 @@ input.stdin-f:focus{border-color:var(--blue)}
 .out-txt.idle{color:var(--text3)} .out-txt.running{color:var(--text3);font-style:italic}
 .out-txt.ok{color:#e6edf3} .out-txt.err{color:var(--red)}
 
-/* QUIZ */
+.taller-wrap{background:rgba(251,191,36,.03);border:1px solid rgba(251,191,36,.15);border-radius:var(--rl);padding:18px 20px;margin-bottom:16px}
+.taller-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.taller-icon{font-size:20px}
+.taller-titulo{font-size:16px;font-weight:700;color:var(--yellow)}
+.taller-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.taller-paso{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:12px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.paso-num{width:24px;height:24px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--yellow);font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.paso-txt{font-size:13px;color:var(--text2);line-height:1.6}
+.paso-txt code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surf2);color:var(--orange);padding:1px 5px;border-radius:3px}
+.taller-editor-wrap{border:1px solid rgba(251,191,36,.2);border-radius:var(--rl);overflow:hidden;margin-top:14px}
+.taller-ed-bar{background:#161b22;border-bottom:1px solid rgba(255,255,255,.05);padding:7px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.taller-ed-file{font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--yellow);opacity:.8}
+.predict-wrap{margin:14px 0}
+.predict-code{background:#0d1117;border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.8;color:#e6edf3;white-space:pre;overflow-x:auto;margin-bottom:10px}
+.predict-input-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.predict-lbl{font-size:12px;color:var(--text2);white-space:nowrap}
+.btn-check{padding:6px 16px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);border-radius:6px;color:var(--yellow);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:600;transition:all .12s}
+.btn-check:hover{background:rgba(251,191,36,.25);border-color:var(--yellow)}
+.predict-fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:12.5px;font-family:'JetBrains Mono',monospace;display:none}
+.predict-fb.ok{background:rgba(0,230,118,.07);color:var(--green);border:1px solid rgba(0,230,118,.15)}
+.predict-fb.fail{background:rgba(248,113,113,.07);color:var(--red);border:1px solid rgba(248,113,113,.15)}
+
 .quiz-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .quiz-hd-txt{font-size:14px;font-weight:600;color:#fff}
 .qbadge{font-size:10px;font-family:'JetBrains Mono',monospace;background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2);padding:2px 8px;border-radius:4px;letter-spacing:.07em}
 .qblock{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rl);padding:14px 18px;margin-bottom:10px}
-.q-num{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text3);letter-spacing:.08em;margin-bottom:5px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.q-num{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text3);letter-spacing:.08em}
+.q-ruta{font-size:10px;font-family:'JetBrains Mono',monospace;padding:2px 7px;border-radius:3px;letter-spacing:.06em}
+.q-ruta.bt{background:rgba(0,180,216,.12);color:var(--bt);border:1px solid rgba(0,180,216,.2)}
+.q-ruta.auto{background:rgba(0,230,118,.12);color:var(--auto);border:1px solid rgba(0,230,118,.2)}
+.q-ruta.both{background:rgba(244,162,97,.12);color:var(--orange);border:1px solid rgba(244,162,97,.2)}
 .q-txt{font-size:14px;color:var(--text);line-height:1.6;margin-bottom:11px}
 .q-txt code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--surf2);color:var(--orange);padding:1px 5px;border-radius:4px}
 .q-opts{display:flex;flex-direction:column;gap:5px}
@@ -246,7 +258,6 @@ input.stdin-f:focus{border-color:var(--blue)}
 .next-btn{padding:8px 20px;background:var(--green);color:#000;border:none;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
 .next-btn:hover{background:#00ff88}
 
-/* MODULE FOOTER */
 .mod-footer{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--bdr)}
 .mf-btn{display:flex;align-items:center;gap:7px;padding:9px 18px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);color:var(--text2);cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;transition:all .12s}
 .mf-btn:hover{border-color:var(--green);color:var(--green)}
@@ -261,16 +272,11 @@ input.stdin-f:focus{border-color:var(--blue)}
 </head>
 <body>
 <div class="layout">
-
-<!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="sb-head">
     <div class="logo">
       <div class="logo-icon">🤖</div>
-      <div>
-        <div class="logo-name">NOVA TECH UNI</div>
-        <div class="logo-sub">Robótica Competitiva · C++</div>
-      </div>
+      <div><div class="logo-name">NOVA TECH UNI</div><div class="logo-sub">Robótica Competitiva · C++</div></div>
     </div>
   </div>
   <div class="sb-progress">
@@ -286,8 +292,6 @@ input.stdin-f:focus{border-color:var(--blue)}
   </div>
   <nav class="sb-nav" id="sb-nav"></nav>
 </aside>
-
-<!-- MAIN -->
 <main class="main">
   <div class="topbar">
     <div class="topbar-bc">novatech / <span id="bc">consola-y-salida</span></div>
@@ -298,17 +302,12 @@ input.stdin-f:focus{border-color:var(--blue)}
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════
-// MÓDULOS DE DATOS
-// ═══════════════════════════════════════════════════
 const MODS = [
-
-// ── 01 CONSOLA ──────────────────────────────────
 {
   id:'consola', nav:'Consola y Salida', tag:'MÓDULO 01',
   title:'Cómo el programa "habla"',
-  desc:'La estructura base de todo código C++ y cómo mostrar información: en consola durante el taller, y en el Monitor Serial del robot real.',
-  tabs:['Teoría','Editor','Quiz'],
+  desc:'La estructura base de C++ y cómo mostrar información: en consola durante el taller, y con Serial.println() en el robot real.',
+  tabs:['Teoría','Editor','Quiz','Taller'],
   edCode:`#include<iostream>
 using namespace std;
 
@@ -324,24 +323,45 @@ int main() {
 
     return 0;
 }`,
-  edStdin:'',
-  edHint:'Sin entrada. Modifica los valores y observa la salida.',
+  edStdin:'', edHint:'Sin entrada. Modifica los valores y observa la salida.',
+  tallerEnunciado:`Escribe desde cero un programa que declare tres variables (una int, una float y una char) con valores del robot, y las imprima con cout y endl.`,
+  tallerPasos:[
+    'Abre con <code>#include&lt;iostream&gt;</code> y <code>using namespace std;</code>',
+    'Crea <code>int main() { }</code>',
+    'Declara: <code>int velocidad = 150;</code>, <code>float pwm = 150.0;</code>, <code>char orden = \'F\';</code>',
+    'Usa <code>cout &lt;&lt; ... &lt;&lt; endl;</code> para mostrar cada variable',
+    'Cierra con <code>return 0;</code>'
+  ],
+  tallerSolucion:`#include<iostream>
+using namespace std;
+
+int main() {
+    int velocidad = 150;
+    float pwm = 150.0;
+    char orden = 'F';
+
+    cout << "Velocidad: " << velocidad << endl;
+    cout << "PWM: " << pwm << endl;
+    cout << "Orden: " << orden << endl;
+
+    return 0;
+}`,
+  tallerStdin:'',
+  predictCode:`int x = 5;
+cout << "Valor: " << x << endl;
+cout << x + 3 << endl;`,
+  predictAns:'Valor: 5\n8',
   theory:`
 <div class="sec">La estructura base</div>
-<div class="card">
-  <div class="card-title">int main() — el punto de partida</div>
-  <p>Todo programa C++ necesita <code>#include&lt;iostream&gt;</code> para entrada/salida, <code>using namespace std;</code> para no escribir std:: en cada comando, e <code>int main()</code> donde empieza la ejecución. Cada instrucción cierra con <code>;</code>.</p>
-</div>
-<div class="cw">
-  <div class="ch"><span class="cf">estructura_base.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-  <div class="cb"><pre><span class="kw">#include</span><span class="str">&lt;iostream&gt;</span>
+<div class="card"><div class="card-title">int main() — el punto de partida</div>
+<p>Todo programa C++ necesita <code>#include&lt;iostream&gt;</code> para entrada/salida, <code>using namespace std;</code> para no escribir std:: en cada comando, e <code>int main()</code> donde empieza la ejecución. Cada instrucción cierra con <code>;</code>.</p></div>
+<div class="cw"><div class="ch"><span class="cf">estructura_base.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+<div class="cb"><pre><span class="kw">#include</span><span class="str">&lt;iostream&gt;</span>
 <span class="kw">using namespace</span> <span class="tp">std</span>;
-
 <span class="tp">int</span> <span class="fn">main</span>() {
     <span class="fn">cout</span> <span class="op">&lt;&lt;</span> <span class="str">"Hola Nova Tech UNI"</span> <span class="op">&lt;&lt;</span> <span class="fn">endl</span>;
     <span class="kw">return</span> <span class="num">0</span>;
-}</pre></div>
-</div>
+}</pre></div></div>
 <div class="tgrid4">
   <div class="tcard"><div class="tc-label">BIBLIOTECA</div><div class="tc-name">#include</div><div class="tc-desc">Carga funciones externas</div><div class="tc-ex">#include&lt;iostream&gt;</div></div>
   <div class="tcard"><div class="tc-label">SALIDA</div><div class="tc-name">cout</div><div class="tc-desc">Muestra datos en consola</div><div class="tc-ex">cout &lt;&lt; "msg";</div></div>
@@ -349,71 +369,79 @@ int main() {
   <div class="tcard"><div class="tc-label">CIERRE</div><div class="tc-name">;</div><div class="tc-desc">Fin obligatorio de instrucción</div><div class="tc-ex">cout &lt;&lt; x;</div></div>
 </div>
 <div class="sec">Arduino: setup() y loop()</div>
-<div class="callout"><strong>La función oculta main():</strong> En Arduino no ves el main(), pero existe internamente. Llama a <code>setup()</code> una sola vez y luego encierra <code>loop()</code> en un <code>while(1)</code> infinito. Por eso el robot nunca para de procesar.</div>
-<div class="cw">
-  <div class="ch"><span class="cf">main_oculto_arduino.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-  <div class="cb"><pre><span class="cm">// Esto hace Arduino internamente:</span>
-<span class="tp">int</span> <span class="fn">main</span>() {
-    <span class="fn">setup</span>();          <span class="cm">// Una vez: pines, serial, BT, sensores</span>
-    <span class="kw">while</span> (<span class="num">1</span>) {
-        <span class="fn">loop</span>();         <span class="cm">// Miles de veces por segundo</span>
-    }
+<div class="callout"><strong>La función oculta main():</strong> En Arduino no ves el main(), pero existe internamente. Llama a <code>setup()</code> una sola vez y luego encierra <code>loop()</code> en un <code>while(1)</code> infinito.</div>
+<div class="cw"><div class="ch"><span class="cf">main_oculto_arduino.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+<div class="cb"><pre><span class="tp">int</span> <span class="fn">main</span>() {
+    <span class="fn">setup</span>();
+    <span class="kw">while</span> (<span class="num">1</span>) { <span class="fn">loop</span>(); }
     <span class="kw">return</span> <span class="num">0</span>;
-}</pre></div>
+}</pre></div></div>
+<div class="sec">Serial.println() — salida en el robot real</div>
+<div class="route-split">
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>BLUETOOTH — depuración serial</div>
+  <div class="rb-title">Serial.println(estado)</div>
+  <div class="rb-text">Verifica que las órdenes lleguen. Si el celular manda 'F', el monitor muestra: <code>Orden recibida: F</code></div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">serial_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">setup</span>() {
+    <span class="fn">BT.begin</span>(<span class="str">"Galito"</span>);
+    <span class="fn">Serial.begin</span>(<span class="num">9600</span>);
+}
+<span class="kw">void</span> <span class="fn">loop</span>() {
+    <span class="kw">if</span> (<span class="fn">BT.available</span>()) {
+        estado = <span class="fn">BT.read</span>();
+        <span class="fn">Serial.print</span>(<span class="str">"Orden recibida: "</span>);
+        <span class="fn">Serial.println</span>(estado);
+        <span class="fn">botonex</span>();
+    }
+}</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>AUTÓNOMO — monitoreo de sensores</div>
+  <div class="rb-title">Serial.println(detecciones[])</div>
+  <div class="rb-text">Muestra los valores de los sensores Sharp para calibrar antes de competir.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">serial_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="fn">Serial.print</span>(<span class="str">"Sensor izquierdo: "</span>);
+<span class="fn">Serial.println</span>(detecciones[<span class="num">0</span>]);
+<span class="fn">Serial.print</span>(<span class="str">"Sensor central: "</span>);
+<span class="fn">Serial.println</span>(detecciones[<span class="num">1</span>]);</pre></div></div></div>
 </div>
-<div class="sec">Consola vs. Robot real</div>
+<div class="sec">Arduino IDE vs PlatformIO</div>
 <div class="tw"><table>
-  <thead><tr><th>Concepto</th><th>Consola C++ (taller)</th><th>Robot ESP32/Arduino</th></tr></thead>
-  <tbody>
-    <tr><td>Salida de datos</td><td class="bt">cout &lt;&lt; "Mensaje";</td><td class="auto">Serial.println("Mensaje");</td></tr>
-    <tr><td>Sin salto de línea</td><td class="bt">cout &lt;&lt; "Texto";</td><td class="auto">Serial.print("Texto");</td></tr>
-    <tr><td>Librería base</td><td class="bt">#include &lt;iostream&gt;</td><td class="auto">#include &lt;Arduino.h&gt;</td></tr>
-    <tr><td>Entrada de datos</td><td class="bt">cin &gt;&gt; variable;</td><td class="auto">BT.read() / analogRead()</td></tr>
-    <tr><td>Fin de línea</td><td class="bt">endl;</td><td class="auto">Automático en println()</td></tr>
-    <tr><td>Función principal</td><td class="bt">int main()</td><td class="auto">setup() + loop()</td></tr>
-  </tbody>
-</table></div>`,
+<thead><tr><th>Concepto</th><th>Consola C++ (taller)</th><th>Arduino IDE</th><th>PlatformIO</th></tr></thead>
+<tbody>
+<tr><td>Librería base</td><td class="bt">#include &lt;iostream&gt;</td><td class="auto">automático</td><td class="auto">#include &lt;Arduino.h&gt;</td></tr>
+<tr><td>Salida</td><td class="bt">cout &lt;&lt; "Msg";</td><td class="auto">Serial.println("Msg");</td><td class="auto">Serial.println("Msg");</td></tr>
+<tr><td>Entrada</td><td class="bt">cin &gt;&gt; var;</td><td class="auto">BT.read() / analogRead()</td><td class="auto">BT.read() / analogRead()</td></tr>
+<tr><td>Función principal</td><td class="bt">int main()</td><td class="auto">setup() + loop()</td><td class="auto">setup() + loop()</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>¿Por qué #include &lt;Arduino.h&gt; en PlatformIO?</strong> En Arduino IDE se agrega solo. En PlatformIO debes escribirlo para acceder a <code>pinMode()</code>, <code>digitalRead()</code>, <code>analogRead()</code>, <code>delay()</code> y <code>Serial.println()</code>.</div>`,
   quiz:[
-    {q:'¿Qué hace <code>#include&lt;iostream&gt;</code>?',
-     opts:['Define la función main()','Habilita cout y cin en consola','Configura los motores del robot','Inicia Bluetooth'],
-     ans:1,exp:'#include&lt;iostream&gt; carga la biblioteca de entrada/salida. Sin ella no podemos usar cout ni cin en consola.'},
-    {q:'¿Qué símbolo cierra obligatoriamente cada instrucción en C++?',
-     opts:[':',';','.','//'],
-     ans:1,exp:'El punto y coma ; es obligatorio al final de cada instrucción. Sin él el compilador no sabe dónde termina una orden.'},
-    {q:'En el ESP32/Arduino, ¿qué reemplaza a cout para mostrar mensajes?',
-     opts:['print()','Serial.println()','output()','display()'],
-     ans:1,exp:'Serial.println() es el equivalente de cout en el robot real. Muestra mensajes en el Monitor Serial del IDE.'},
-    {q:'¿Cuántas veces se ejecuta void setup() en Arduino?',
-     opts:['Infinitas veces','Solo una vez al encender','Cada vez que llega un dato Bluetooth','Una vez por segundo'],
-     ans:1,exp:'setup() se ejecuta exactamente una vez al encender el robot. Es donde configuramos pines, serial, Bluetooth y sensores.'},
+    {q:'¿Qué hace <code>#include&lt;iostream&gt;</code>?',ruta:'both',opts:['Define la función main()','Habilita cout y cin en consola','Configura los motores','Inicia Bluetooth'],ans:1,exp:'#include&lt;iostream&gt; carga la biblioteca de entrada/salida. Sin ella no podemos usar cout ni cin.'},
+    {q:'¿Cuántas veces se ejecuta <code>void setup()</code> en Arduino?',ruta:'both',opts:['Infinitas veces','Solo una vez al encender','Cada vez que llega un dato BT','Una vez por segundo'],ans:1,exp:'setup() se ejecuta exactamente una vez al encender. Es donde configuramos pines, serial, BT y sensores.'},
+    {q:'En el robot Bluetooth, ¿para qué usamos <code>Serial.println(estado)</code>?',ruta:'bt',opts:['Para mover los motores','Para verificar en el monitor que la orden del celular llegó correctamente','Para leer el sensor Sharp','Para conectar el Bluetooth'],ans:1,exp:'Serial.println(estado) muestra en el Monitor Serial la letra recibida. Es una herramienta de debugging muy útil.'},
+    {q:'¿Por qué en PlatformIO debemos escribir <code>#include&lt;Arduino.h&gt;</code>?',ruta:'both',opts:['Por requisito de la competencia','Arduino IDE lo agrega solo, pero PlatformIO requiere declararlo para acceder a las funciones del microcontrolador','Porque es más rápido','Para habilitar Bluetooth'],ans:1,exp:'En Arduino IDE se incluye automáticamente. PlatformIO es un entorno más profesional donde debes declararlo tú para usar pinMode(), digitalRead() y Serial.'},
   ]
 },
-
-// ── 02 VARIABLES ─────────────────────────────────
 {
   id:'variables', nav:'Variables', tag:'MÓDULO 02',
   title:'Las "cajas" del robot',
-  desc:'Cada robot guarda información diferente. El Bluetooth guarda la orden del celular. El Autónomo guarda lecturas de sensores y estrategia. Son dos cerebros distintos.',
-  tabs:['Teoría','Interactivo','Editor','Quiz'],
+  desc:'Cada robot guarda información diferente. El Bluetooth guarda la orden del celular. El Autónomo guarda lecturas de sensores y estrategia.',
+  tabs:['Teoría','Interactivo','Editor','Quiz','Taller'],
   edCode:`#include<iostream>
 using namespace std;
 
 int main() {
-    // ── Ruta Bluetooth
+    // Ruta Bluetooth
     char estado = 'S';
     int Speed = 150;
 
-    // ── Ruta Autonoma
+    // Ruta Autonoma
     int detecciones[3] = {0, 0, 0};
     int estrategia = 1;
     bool goActivo = false;
     float pwm_init = 150.0;
 
     cout << "--- NOVA TECH UNI: CAJAS DEL ROBOT ---" << endl;
-
     cout << "Orden Bluetooth (F/B/L/R/S): ";
     cin >> estado;
-
     cout << "Sensor Sharp central (0-4095): ";
     cin >> detecciones[1];
 
@@ -423,75 +451,96 @@ int main() {
 
     return 0;
 }`,
-  edStdin:'F\n2800',
-  edHint:'Entrada 1: letra (F/B/L/R/S). Entrada 2: valor sensor 0-4095.',
+  edStdin:'F\n2800', edHint:'Entrada 1: letra (F/B/L/R/S). Entrada 2: valor sensor 0-4095.',
+  tallerEnunciado:`Declara las variables correctas para CADA ruta y muéstralas con cout. No mezcles variables de Bluetooth con las del Autónomo.`,
+  tallerPasos:[
+    'Bloque Bluetooth: declara <code>char estado = \'S\';</code> y <code>int Speed = 150;</code>',
+    'Bloque Autónomo: declara <code>int detecciones[3] = {0,0,0};</code>, <code>int estrategia = 1;</code>, <code>bool goActivo = false;</code>, <code>float pwm_init = 150.0;</code>',
+    'Usa <code>cin</code> para llenar <code>estado</code> y <code>detecciones[1]</code>',
+    'Muestra ambos bloques etiquetados como "Ruta BT" y "Ruta AUTO"'
+  ],
+  tallerSolucion:`#include<iostream>
+using namespace std;
+
+int main() {
+    char estado = 'S';
+    int Speed = 150;
+    int detecciones[3] = {0, 0, 0};
+    int estrategia = 1;
+    bool goActivo = false;
+    float pwm_init = 150.0;
+
+    cout << "Orden BT (F/B/L/R/S): ";
+    cin >> estado;
+    cout << "Sensor central (0-4095): ";
+    cin >> detecciones[1];
+
+    cout << "-- Ruta BT --" << endl;
+    cout << "estado=" << estado << " Speed=" << Speed << endl;
+    cout << "-- Ruta AUTO --" << endl;
+    cout << "detecciones[1]=" << detecciones[1] << endl;
+    cout << "estrategia=" << estrategia << endl;
+    cout << "goActivo=" << goActivo << endl;
+    cout << "pwm_init=" << pwm_init << endl;
+
+    return 0;
+}`,
+  tallerStdin:'R\n3200',
+  predictCode:`char orden = 'L';
+int vel = 200;
+bool activo = true;
+cout << orden << endl;
+cout << vel + 50 << endl;
+cout << activo << endl;`,
+  predictAns:'L\n250\n1',
   theory:`
 <div class="sec">Tipos de datos comunes</div>
 <div class="tgrid4">
-  <div class="tcard"><div class="tc-label">ENTERO — 4 bytes</div><div class="tc-name">int</div><div class="tc-desc">Números enteros. Estrategias, lecturas ADC, Speed.</div><div class="tc-ex">int Speed = 150;</div></div>
-  <div class="tcard"><div class="tc-label">DECIMAL — 4 bytes</div><div class="tc-name">float</div><div class="tc-desc">Números con decimales. Velocidades, correcciones PID.</div><div class="tc-ex">float pwm_init = 150.0;</div></div>
-  <div class="tcard"><div class="tc-label">ESTADO — 1 byte</div><div class="tc-name">bool</div><div class="tc-desc">Solo true o false. Interruptores lógicos del robot.</div><div class="tc-ex">bool goActivo = false;</div></div>
-  <div class="tcard"><div class="tc-label">CARÁCTER — 1 byte</div><div class="tc-name">char</div><div class="tc-desc">Un solo carácter. Órdenes Bluetooth: F, B, L, R, S.</div><div class="tc-ex">char estado = 'S';</div></div>
+  <div class="tcard"><div class="tc-label">ENTERO — 4 bytes</div><div class="tc-name">int</div><div class="tc-desc">Estrategias, velocidades, lecturas ADC.</div><div class="tc-ex">int Speed = 150;</div></div>
+  <div class="tcard"><div class="tc-label">DECIMAL — 4 bytes</div><div class="tc-name">float</div><div class="tc-desc">Velocidades con decimales, correcciones PID.</div><div class="tc-ex">float pwm_init = 150.0;</div></div>
+  <div class="tcard"><div class="tc-label">ESTADO — 1 byte</div><div class="tc-name">bool</div><div class="tc-desc">Solo true o false. Interruptores lógicos.</div><div class="tc-ex">bool goActivo = false;</div></div>
+  <div class="tcard"><div class="tc-label">CARÁCTER — 1 byte</div><div class="tc-name">char</div><div class="tc-desc">Un solo carácter. Órdenes BT: F, B, L, R, S.</div><div class="tc-ex">char estado = 'S';</div></div>
 </div>
 <div class="sec">Dos robots — dos conjuntos de variables</div>
 <div class="route-split">
-  <div class="route-block bt">
-    <div class="rb-label bt"><div class="dot"></div>RUTA BLUETOOTH</div>
-    <div class="rb-title">char estado + int Speed</div>
-    <div class="rb-text">El robot Bluetooth no usa sensores Sharp ni <code>detecciones[]</code>. Solo necesita la letra que llega del celular y la velocidad actual.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">variables_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="cm">// Ruta Bluetooth</span>
-<span class="tp">char</span> estado = <span class="str">'S'</span>;   <span class="cm">// Orden del celular</span>
-<span class="tp">int</span> Speed = <span class="num">150</span>;      <span class="cm">// Velocidad actual</span></pre></div>
-    </div>
-  </div>
-  <div class="route-block auto">
-    <div class="rb-label auto"><div class="dot"></div>RUTA AUTÓNOMA</div>
-    <div class="rb-title">detecciones[3] + estrategia + goActivo</div>
-    <div class="rb-text">El robot Autónomo no usa <code>char estado</code> ni <code>BT.read()</code>. Decide solo con sensores y la estrategia pre-programada.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">variables_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="cm">// Ruta Autónoma</span>
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>RUTA BLUETOOTH</div>
+  <div class="rb-title">char estado + int Speed</div>
+  <div class="rb-text">Sin <code>detecciones[]</code> ni <code>analogRead()</code>. Solo la letra del celular y la velocidad.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">variables_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="cm">// Ruta Bluetooth</span>
+<span class="tp">char</span> estado = <span class="str">'S'</span>;
+<span class="tp">int</span> Speed = <span class="num">150</span>;</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>RUTA AUTÓNOMA</div>
+  <div class="rb-title">detecciones[3] + estrategia + goActivo</div>
+  <div class="rb-text">Sin <code>char estado</code> ni <code>BT.read()</code>. Decide solo con sensores y estrategia.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">variables_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="cm">// Ruta Autónoma</span>
 <span class="tp">int</span> detecciones[<span class="num">3</span>] = {<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>};
 <span class="tp">int</span> estrategia = <span class="num">1</span>;
 <span class="tp">bool</span> goActivo = <span class="kw">false</span>;
-<span class="tp">float</span> pwm_init = <span class="num">150.0</span>;</pre></div>
-    </div>
-  </div>
+<span class="tp">float</span> pwm_init = <span class="num">150.0</span>;</pre></div></div></div>
 </div>
-<div class="sec">Cómo se llenan las cajas</div>
+<div class="callout green"><strong>¿Por qué int detecciones[3]?</strong> En vez de tres variables separadas, un arreglo agrupa los 3 cajones. El bucle <code>for</code> los recorre automáticamente: detecciones[0]=izq, [1]=central, [2]=der.</div>
 <div class="tw"><table>
-  <thead><tr><th></th><th>En el taller (cin)</th><th>En la competencia (robot)</th></tr></thead>
-  <tbody>
-    <tr><td class="bt">Bluetooth</td><td class="bt">cin &gt;&gt; estado;</td><td class="bt">estado = BT.read();</td></tr>
-    <tr><td></td><td>Escribimos la letra</td><td>El celular la envía vía BT</td></tr>
-    <tr><td class="auto">Autónomo</td><td class="auto">cin &gt;&gt; detecciones[1];</td><td class="auto">detecciones[1] = analogRead(SENSOR_CENTRAL);</td></tr>
-    <tr><td></td><td>Escribimos el número</td><td>El sensor Sharp lo envía solo</td></tr>
-  </tbody>
-</table></div>`,
+<thead><tr><th></th><th>En el taller (cin)</th><th>En la competencia (robot)</th></tr></thead>
+<tbody>
+<tr><td class="bt">Bluetooth</td><td class="bt">cin &gt;&gt; estado;</td><td class="bt">estado = BT.read();</td></tr>
+<tr><td></td><td>Escribimos la letra</td><td>El celular la envía vía BT</td></tr>
+<tr><td class="auto">Autónomo</td><td class="auto">cin &gt;&gt; detecciones[1];</td><td class="auto">detecciones[1] = analogRead(SENSOR_CENTRAL);</td></tr>
+<tr><td></td><td>Escribimos el número</td><td>El sensor Sharp lo envía solo</td></tr>
+</tbody></table></div>`,
   quiz:[
-    {q:'¿Qué tipo de dato usa el robot Bluetooth para guardar la orden del celular (F, B, L, R, S)?',
-     opts:['int','float','char','bool'],
-     ans:2,exp:'char guarda un solo carácter. Cada orden Bluetooth es una letra, por eso usamos char estado = BT.read();'},
-    {q:'¿Qué hace <code>int detecciones[3] = {0,0,0};</code> en el robot Autónomo?',
-     opts:['Guarda 3 estrategias de ataque','Crea un arreglo con 3 cajones para los sensores Sharp (izq, central, der)','Define 3 velocidades del motor','Almacena las letras del Bluetooth'],
-     ans:1,exp:'El arreglo detecciones[3] organiza los 3 sensores Sharp: [0]=izquierdo, [1]=central, [2]=derecho.'},
-    {q:'¿Cuál de estas variables NO pertenece al robot Bluetooth?',
-     opts:['char estado','int Speed','int detecciones[3] y float pwm_init','bool goActivo'],
-     ans:2,exp:'detecciones[], pwm_init y goActivo son del robot Autónomo. El Bluetooth usa char estado y int Speed — nada de sensores Sharp.'},
-    {q:'En el robot Autónomo, ¿qué llena detecciones[1] durante la competencia?',
-     opts:['BT.read() — el celular','analogRead(SENSOR_CENTRAL) — el sensor Sharp central','cin — el programador escribe el valor','Serial.read() — el monitor serial'],
-     ans:1,exp:'analogRead(SENSOR_CENTRAL) lee el sensor Sharp central automáticamente. El robot lo hace solo, sin intervención humana.'},
+    {q:'¿Qué tipo de dato usa el robot Bluetooth para guardar la orden del celular?',ruta:'bt',opts:['int','float','char','bool'],ans:2,exp:'char guarda un solo carácter. Cada orden BT es una letra, por eso usamos char estado = BT.read();'},
+    {q:'¿Qué hace <code>int detecciones[3] = {0,0,0};</code> en el robot Autónomo?',ruta:'auto',opts:['Guarda 3 estrategias','Crea un arreglo con 3 cajones para los sensores Sharp (izq, central, der)','Define 3 velocidades','Almacena letras del Bluetooth'],ans:1,exp:'detecciones[3] organiza los 3 sensores Sharp: [0]=izquierdo, [1]=central, [2]=derecho.'},
+    {q:'¿Cuál de estas variables NO pertenece al robot Bluetooth?',ruta:'bt',opts:['char estado','int Speed','int detecciones[3] y float pwm_init','bool goActivo'],ans:2,exp:'detecciones[], pwm_init y goActivo son del robot Autónomo. El Bluetooth solo necesita char estado y int Speed.'},
+    {q:'En el robot Autónomo durante la competencia, ¿qué llena detecciones[1]?',ruta:'auto',opts:['BT.read()','analogRead(SENSOR_CENTRAL) — el sensor Sharp central automáticamente','cin — el programador','Serial.read()'],ans:1,exp:'analogRead(SENSOR_CENTRAL) lee el sensor Sharp central y llena detecciones[1] sin intervención humana.'},
   ]
 },
-
-// ── 03 IF-ELSE ───────────────────────────────────
 {
   id:'ifelse', nav:'Estructuras If-Else', tag:'MÓDULO 03',
   title:'La lógica de decisión',
-  desc:'El if-else le da cerebro al robot. Pero Bluetooth y Autónomo toman decisiones con datos completamente distintos: uno compara letras del celular, el otro compara números del sensor Sharp.',
-  tabs:['Teoría','Interactivo','Editor','Quiz'],
+  desc:'El if-else le da cerebro al robot. Bluetooth compara letras del celular. Autónomo compara números del sensor Sharp.',
+  tabs:['Teoría','Interactivo','Editor','Quiz','Taller'],
   edCode:`#include<iostream>
 using namespace std;
 
@@ -500,15 +549,11 @@ int main() {
     int lecturaSharp = 0;
     float velocidad = 0;
 
-    cout << "--- TALLER NOVA TECH: DECISIONES ---" << endl;
-
     cout << "Orden Bluetooth (F/B/L/R/S): ";
     cin >> estado;
-
     cout << "Lectura sensor Sharp (0-4095): ";
     cin >> lecturaSharp;
 
-    // ── Decisiones Bluetooth (compara letras)
     cout << "== Ruta BT ==" << endl;
     if      (estado == 'F') cout << "motor(Speed, Speed)  -> Adelante" << endl;
     else if (estado == 'B') cout << "motor(-Speed,-Speed) -> Atras" << endl;
@@ -516,11 +561,10 @@ int main() {
     else if (estado == 'R') cout << "motor(Speed, -Speed) -> Derecha" << endl;
     else                    cout << "motor(0, 0)          -> Stop" << endl;
 
-    // ── Decisiones Autonomo (compara numeros ADC)
     cout << "== Ruta AUTO ==" << endl;
     if (lecturaSharp < 600) {
         velocidad = 0;
-        cout << "Motor DETENIDO (sin enemigo)" << endl;
+        cout << "Motor DETENIDO" << endl;
     } else if (lecturaSharp > 3000) {
         velocidad = 250.0;
         cout << "ATAQUE a maxima potencia" << endl;
@@ -528,81 +572,99 @@ int main() {
         velocidad = 150.0;
         cout << "Patrullaje lento" << endl;
     }
-    cout << "Lectura ADC: " << lecturaSharp << " | PWM: " << velocidad << endl;
+    cout << "ADC: " << lecturaSharp << " | PWM: " << velocidad << endl;
 
     return 0;
 }`,
-  edStdin:'F\n3500',
-  edHint:'Entrada 1: letra BT. Entrada 2: valor Sharp 0-4095.',
+  edStdin:'F\n3500', edHint:'Entrada 1: letra BT. Entrada 2: valor Sharp 0-4095.',
+  tallerEnunciado:`Escribe la lógica botonex() del robot Bluetooth (solo BT, sin sensores) y un simulador de decisión del Autónomo con 3 rangos: detenido, patrullaje y ataque.`,
+  tallerPasos:[
+    'Declara <code>char estado</code> y captura con <code>cin</code>',
+    'Escribe <code>if / else if / else</code> comparando <code>estado</code> con \'F\', \'B\', \'L\', \'R\', \'S\'',
+    'Declara <code>int sharp</code> y captura con <code>cin</code>',
+    'Escribe <code>if / else if / else</code> con los rangos: &lt;600, &gt;3000, y el rango medio',
+    'Imprime el resultado de cada decisión con <code>cout</code>'
+  ],
+  tallerSolucion:`#include<iostream>
+using namespace std;
+
+int main() {
+    char estado = 'S';
+    int sharp = 0;
+
+    cout << "Orden BT (F/B/L/R/S): ";
+    cin >> estado;
+
+    if      (estado == 'F') cout << "motor(Speed, Speed)  Adelante" << endl;
+    else if (estado == 'B') cout << "motor(-Speed,-Speed) Atras" << endl;
+    else if (estado == 'L') cout << "motor(-Speed,Speed)  Izquierda" << endl;
+    else if (estado == 'R') cout << "motor(Speed,-Speed)  Derecha" << endl;
+    else                    cout << "motor(0,0) Stop" << endl;
+
+    cout << "Sensor Sharp (0-4095): ";
+    cin >> sharp;
+
+    if (sharp < 600)       cout << "DETENIDO - sin enemigo" << endl;
+    else if (sharp > 3000) cout << "ATAQUE - enemigo cerca" << endl;
+    else                   cout << "PATRULLAJE - buscando" << endl;
+
+    return 0;
+}`,
+  tallerStdin:'L\n3500',
+  predictCode:`int sensor = 2500;
+if (sensor < 600) {
+    cout << "Detenido" << endl;
+} else if (sensor > 3000) {
+    cout << "Ataque" << endl;
+} else {
+    cout << "Patrullaje" << endl;
+}`,
+  predictAns:'Patrullaje',
   theory:`
 <div class="sec">Dos tipos de decisión — dos cerebros</div>
 <div class="route-split">
-  <div class="route-block bt">
-    <div class="rb-label bt"><div class="dot"></div>BLUETOOTH — compara letras</div>
-    <div class="rb-title">if (estado == 'F')</div>
-    <div class="rb-text">El robot Bluetooth compara la <code>char</code> recibida del celular. No usa sensores. La salida siempre es una llamada a <code>motor()</code>.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">botonex_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="kw">void</span> <span class="fn">botonex</span>() {
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>BLUETOOTH — compara letras</div>
+  <div class="rb-title">if (estado == 'F')</div>
+  <div class="rb-text">Compara la <code>char</code> del celular. La salida siempre es una llamada a <code>motor()</code>.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">botonex_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">botonex</span>() {
     <span class="kw">if</span>      (estado == <span class="str">'F'</span>) <span class="fn">motor</span>(Speed, Speed);
     <span class="kw">else if</span> (estado == <span class="str">'B'</span>) <span class="fn">motor</span>(-Speed,-Speed);
     <span class="kw">else if</span> (estado == <span class="str">'L'</span>) <span class="fn">motor</span>(-Speed, Speed);
     <span class="kw">else if</span> (estado == <span class="str">'R'</span>) <span class="fn">motor</span>(Speed,-Speed);
     <span class="kw">else if</span> (estado == <span class="str">'S'</span>) <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>);
-}</pre></div>
-    </div>
-  </div>
-  <div class="route-block auto">
-    <div class="rb-label auto"><div class="dot"></div>AUTÓNOMO — compara números ADC</div>
-    <div class="rb-title">if (detecciones[1] &gt; 3000)</div>
-    <div class="rb-text">El robot Autónomo compara el valor ADC del sensor Sharp. No usa letras ni Bluetooth. Tiene tres rangos de reacción con matices.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">logica_ataque_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="kw">if</span> (detecciones[<span class="num">1</span>] <span class="op">&lt;</span> <span class="num">600</span>) {
-    <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>);       <span class="cm">// Sin enemigo</span>
+}</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>AUTÓNOMO — compara números ADC</div>
+  <div class="rb-title">if (detecciones[1] &gt; 3000)</div>
+  <div class="rb-text">Compara el valor ADC del sensor Sharp. Tres rangos: detenido, patrullaje, ataque.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">logica_ataque_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">if</span> (detecciones[<span class="num">1</span>] <span class="op">&lt;</span> <span class="num">600</span>) {
+    <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>);
 } <span class="kw">else if</span> (detecciones[<span class="num">1</span>] <span class="op">&gt;</span> <span class="num">3000</span>) {
-    <span class="fn">motor</span>(<span class="num">250</span>, <span class="num">250</span>);   <span class="cm">// ¡Ataque!</span>
+    <span class="fn">motor</span>(<span class="num">250</span>, <span class="num">250</span>);
 } <span class="kw">else</span> {
-    <span class="fn">motor</span>(<span class="num">150</span>, <span class="num">150</span>);   <span class="cm">// Patrullaje</span>
-}</pre></div>
-    </div>
-  </div>
+    <span class="fn">motor</span>(<span class="num">150</span>, <span class="num">150</span>);
+}</pre></div></div></div>
 </div>
-<div class="sec">Autónomo: módulo de inicio go</div>
-<div class="callout green"><strong>Seguro antes de pelear:</strong> El robot Autónomo solo ejecuta lógica si <code>digitalRead(go)==1</code>. Sin esa señal, se queda quieto aunque el timer de la ronda ya haya iniciado.</div>
-<div class="cw">
-  <div class="ch"><span class="cf">modulo_inicio_go.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-  <div class="cb"><pre><span class="kw">if</span> (<span class="fn">digitalRead</span>(go) == <span class="num">1</span>) {
-    <span class="cm">// El robot puede pelear</span>
+<div class="callout green"><strong>Seguro go:</strong> El robot Autónomo solo ejecuta lógica si <code>digitalRead(go)==1</code>. Sin esa señal, se queda quieto aunque el timer ya haya iniciado.</div>
+<div class="cw"><div class="ch"><span class="cf">modulo_go_estrategia.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+<div class="cb"><pre><span class="kw">if</span> (<span class="fn">digitalRead</span>(go) == <span class="num">1</span>) {
     <span class="kw">if</span>      (strag == <span class="num">1</span>) { <span class="fn">accion_inicio</span>(<span class="num">1</span>); }
     <span class="kw">else if</span> (strag == <span class="num">2</span>) { <span class="fn">accion_inicio</span>(<span class="num">2</span>); }
     <span class="kw">else</span>                  { <span class="fn">accion_inicio</span>(<span class="num">1</span>); }
-} <span class="kw">else</span> {
-    <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>); <span class="cm">// go inactivo: quieto</span>
-}</pre></div>
-</div>`,
+} <span class="kw">else</span> { <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>); }</pre></div></div>`,
   quiz:[
-    {q:'En el robot Bluetooth, <code>if (estado == \'L\')</code> ejecuta motor(-Speed, Speed). ¿Qué movimiento es?',
-     opts:['Avanza recto','Retrocede','Gira a la izquierda','Se detiene'],
-     ans:2,exp:'motor(-Speed, Speed) hace que la rueda izquierda vaya hacia atrás y la derecha hacia adelante — el robot gira a la izquierda.'},
-    {q:'En el robot Autónomo, ¿qué pasa si detecciones[1] = 450?',
-     opts:['¡Ataque! motor(250,250)','Patrullaje motor(150,150)','Motor detenido motor(0,0)','Giro de búsqueda'],
-     ans:2,exp:'450 < 600 — el enemigo está fuera del rango útil del sensor Sharp. El robot ejecuta motor(0,0).'},
-    {q:'¿Para qué sirve if (digitalRead(go)==1) en el robot Autónomo?',
-     opts:['Leer el sensor Sharp central','Es el seguro de inicio: el robot no se mueve hasta que el módulo go lo autorice','Seleccionar la estrategia','Conectar el Bluetooth'],
-     ans:1,exp:'digitalRead(go)==1 es el seguro de seguridad. El robot no ejecuta ninguna lógica de movimiento hasta recibir esa señal.'},
-    {q:'¿Por qué el robot Bluetooth NO necesita sensores Sharp ni detecciones[3]?',
-     opts:['Porque los sensores son muy caros','Porque sus decisiones dependen de la letra del celular, no de sensores','Porque el ESP32 no tiene suficientes pines','Porque solo funciona en modo manual'],
-     ans:1,exp:'El robot Bluetooth toma decisiones basado en char estado (la letra del celular). Los sensores Sharp son exclusivos del Autónomo.'},
+    {q:'En botonex(), <code>if (estado == \'L\')</code> ejecuta motor(-Speed, Speed). ¿Qué movimiento es?',ruta:'bt',opts:['Avanza recto','Retrocede','Gira a la izquierda','Se detiene'],ans:2,exp:'motor(-Speed, Speed): rueda izquierda hacia atrás, derecha hacia adelante → gira a la izquierda.'},
+    {q:'En el robot Autónomo con detecciones[1] = 450, ¿qué ejecuta el código?',ruta:'auto',opts:['¡Ataque! motor(250,250)','Patrullaje motor(150,150)','Motor detenido motor(0,0)','Giro de búsqueda'],ans:2,exp:'450 < 600 — fuera del rango útil. El robot ejecuta motor(0,0).'},
+    {q:'¿Para qué sirve <code>if (digitalRead(go)==1)</code> en el Autónomo?',ruta:'auto',opts:['Leer el sensor Sharp central','Seguro de inicio: el robot no se mueve hasta que el módulo go lo autorice','Seleccionar la estrategia','Conectar el Bluetooth'],ans:1,exp:'digitalRead(go)==1 es el seguro de seguridad. Sin esa señal, motor(0,0) siempre.'},
+    {q:'¿Por qué el robot Bluetooth NO necesita sensores Sharp?',ruta:'bt',opts:['Los sensores son muy caros','Sus decisiones dependen de la letra del celular, no de sensores','El ESP32 no tiene suficientes pines','Solo funciona en modo manual'],ans:1,exp:'El robot Bluetooth decide basado en char estado. Los sensores Sharp son exclusivos del Autónomo.'},
   ]
 },
-
-// ── 04 BUCLES ────────────────────────────────────
 {
   id:'bucles', nav:'Bucles', tag:'MÓDULO 04',
   title:'El motor del pensamiento continuo',
-  desc:'while, for y void loop(): el robot Bluetooth los usa para escuchar órdenes constantemente. El Autónomo los usa para escanear sensores y tomar decisiones miles de veces por segundo.',
-  tabs:['Teoría','Interactivo','Editor','Quiz'],
+  desc:'while, for y void loop(): el Bluetooth escucha órdenes constantemente; el Autónomo escanea sensores miles de veces por segundo.',
+  tabs:['Teoría','Interactivo','Editor','Quiz','Taller'],
   edCode:`#include<iostream>
 using namespace std;
 
@@ -632,106 +694,115 @@ int main() {
 
     return 0;
 }`,
-  edStdin:'500\n800\n3200',
-  edHint:'Un valor por línea. El while pide hasta 5 o hasta que uno sea >3000.',
+  edStdin:'500\n800\n3200', edHint:'Un valor por línea. El while pide hasta 5 o hasta que uno sea >3000.',
+  tallerEnunciado:`Escribe un for que recorra un arreglo de 3 sensores Sharp e imprima cuántos detectaron algo (valor > 1000). Decide si el robot debe atacar o girar.`,
+  tallerPasos:[
+    'Declara <code>int detecciones[3] = {500, 2500, 800};</code> y <code>int activos = 0;</code>',
+    'Escribe <code>for (int i = 0; i &lt; 3; i++)</code>',
+    'Dentro del for: imprime <code>detecciones[i]</code> y compara con 1000',
+    'Si supera 1000, incrementa <code>activos++</code>',
+    'Después del for, usa if para decidir: si activos >= 2 → ataque, si no → girar'
+  ],
+  tallerSolucion:`#include<iostream>
+using namespace std;
+
+int main() {
+    int detecciones[3] = {500, 2500, 800};
+    int activos = 0;
+
+    cout << "--- Leyendo 3 sensores Sharp ---" << endl;
+
+    for (int i = 0; i < 3; i++) {
+        cout << "Sensor [" << i << "]: " << detecciones[i] << endl;
+        if (detecciones[i] > 1000) {
+            activos++;
+            cout << "  -> Deteccion!" << endl;
+        }
+    }
+
+    cout << "Sensores activos: " << activos << "/3" << endl;
+
+    if (activos >= 2) {
+        cout << "Enemigo confirmado. ATACANDO." << endl;
+    } else {
+        cout << "Insuficiente deteccion. Girando." << endl;
+    }
+
+    return 0;
+}`,
+  tallerStdin:'',
+  predictCode:`int cuenta = 0;
+while (cuenta < 3) {
+    cout << cuenta << endl;
+    cuenta++;
+}
+cout << "Fin" << endl;`,
+  predictAns:'0\n1\n2\nFin',
   theory:`
 <div class="sec">void loop(): el bucle infinito de cada robot</div>
 <div class="route-split">
-  <div class="route-block bt">
-    <div class="rb-label bt"><div class="dot"></div>LOOP BLUETOOTH — escucha el celular</div>
-    <div class="rb-title">if (BT.available())</div>
-    <div class="rb-text">El loop Bluetooth espera constantemente datos del celular. Si llega una letra, la lee con <code>BT.read()</code> y llama a <code>botonex()</code>. No tiene sensores que revisar.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">loop_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>LOOP BLUETOOTH — escucha el celular</div>
+  <div class="rb-title">if (BT.available())</div>
+  <div class="rb-text">Espera datos del celular. Si llega una letra, la lee y llama a <code>botonex()</code>. Sin sensores Sharp.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">loop_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
     estado = <span class="num">0</span>;
-    <span class="kw">if</span> (<span class="fn">BT.available</span>()) {  <span class="cm">// ¿Llegó dato?</span>
-        estado = <span class="fn">BT.read</span>();  <span class="cm">// Lee la letra</span>
-        <span class="fn">botonex</span>();           <span class="cm">// Ejecuta movimiento</span>
+    <span class="kw">if</span> (<span class="fn">BT.available</span>()) {
+        estado = <span class="fn">BT.read</span>();
+        <span class="fn">botonex</span>();
     }
-}</pre></div>
-    </div>
-  </div>
-  <div class="route-block auto">
-    <div class="rb-label auto"><div class="dot"></div>LOOP AUTÓNOMO — procesa sensores</div>
-    <div class="rb-title">leerSensoresDigital() + pid_motor()</div>
-    <div class="rb-text">El loop Autónomo lee los 3 sensores Sharp, calcula corrección PID y mueve motores. No usa Bluetooth. Todo depende de <code>digitalRead(go)</code>.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">loop_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
+}</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>LOOP AUTÓNOMO — procesa sensores</div>
+  <div class="rb-title">leerSensoresDigital() + pid_motor()</div>
+  <div class="rb-text">Lee los 3 Sharp, calcula corrección PID, mueve motores. Depende de <code>digitalRead(go)</code>.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">loop_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
     <span class="kw">if</span> (<span class="fn">digitalRead</span>(go) == <span class="num">1</span>) {
         <span class="fn">leerSensoresDigital</span>();
         <span class="tp">float</span> aj = <span class="fn">pid_motor</span>(<span class="num">0.8</span>,<span class="num">0.2</span>);
         <span class="fn">motor</span>(<span class="num">150</span>+aj, <span class="num">150</span>-aj);
-    } <span class="kw">else</span> {
-        <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>);
-    }
-}</pre></div>
-    </div>
-  </div>
+    } <span class="kw">else</span> { <span class="fn">motor</span>(<span class="num">0</span>,<span class="num">0</span>); }
+}</pre></div></div></div>
 </div>
-<div class="sec">while — condición de permanencia</div>
-<div class="callout"><strong>En el setup() del Autónomo:</strong> <code>while(1)</code> mantiene al robot esperando la selección de estrategia. Solo sale con <code>break</code> cuando mantuviste el botón presionado.</div>
-<div class="cw">
-  <div class="ch"><span class="cf">setup_estrategia.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-  <div class="cb"><pre><span class="kw">while</span> (<span class="num">1</span>) {
-    <span class="tp">int</span> val = <span class="fn">press_button</span>(<span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>);
-    <span class="kw">if</span> (val == <span class="num">2</span>) { <span class="fn">delay</span>(<span class="num">1000</span>); <span class="kw">break</span>; }
-    strag <span class="op">+=</span> val;  <span class="cm">// Acumula pulsaciones</span>
-}</pre></div>
-</div>
+<div class="callout"><strong>while(1) en setup() del Autónomo:</strong> Robot en espera de estrategia. Solo sale con <code>break</code> cuando mantienes el botón presionado.</div>
+<div class="callout"><strong>while(!BT.connected()) en Bluetooth:</strong> Bucle de seguridad — el robot no ejecuta lógica hasta que el teléfono esté conectado.</div>
+<div class="cw"><div class="ch"><span class="cf">while_bt_conectividad.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+<div class="cb"><pre><span class="kw">while</span> (!<span class="fn">BT.connected</span>()) {
+    <span class="fn">Serial.println</span>(<span class="str">"Esperando conexion Bluetooth..."</span>);
+    <span class="fn">delay</span>(<span class="num">500</span>);
+}
+<span class="fn">Serial.println</span>(<span class="str">"Robot Galito conectado!"</span>);</pre></div></div>
 <div class="sec">for — repeticiones exactas</div>
 <div class="route-split">
-  <div class="route-block bt">
-    <div class="rb-label bt"><div class="dot"></div>for EN BLUETOOTH — aceleración suave</div>
-    <div class="cw" style="margin-top:8px">
-      <div class="ch"><span class="cf">aceleracion_suave_bt.cpp</span></div>
-      <div class="cb"><pre><span class="kw">case</span> <span class="str">'9'</span>:
-    <span class="kw">for</span> (<span class="tp">int</span> i=Speed; i&lt;=<span class="num">252</span>; i++) {
-        <span class="fn">motor</span>(i, i);
-        <span class="fn">delay</span>(<span class="num">10</span>); <span class="cm">// Rampa de 10ms/paso</span>
-    }
-    Speed = <span class="num">252</span>; <span class="kw">break</span>;</pre></div>
-    </div>
-  </div>
-  <div class="route-block auto">
-    <div class="rb-label auto"><div class="dot"></div>for EN AUTÓNOMO — 3 sensores Sharp</div>
-    <div class="cw" style="margin-top:8px">
-      <div class="ch"><span class="cf">lectura_sensores_for.cpp</span></div>
-      <div class="cb"><pre><span class="kw">for</span> (<span class="tp">int</span> i=<span class="num">0</span>; i&lt;numSensors; i++) {
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>for EN BLUETOOTH — aceleración suave</div>
+  <div class="cw" style="margin-top:8px"><div class="ch"><span class="cf">aceleracion_suave.cpp</span></div>
+  <div class="cb"><pre><span class="kw">for</span> (<span class="tp">int</span> i=Speed; i&lt;=<span class="num">252</span>; i++) {
+    <span class="fn">motor</span>(i, i); <span class="fn">delay</span>(<span class="num">10</span>);
+}
+Speed = <span class="num">252</span>;</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>for EN AUTÓNOMO — 3 sensores Sharp</div>
+  <div class="cw" style="margin-top:8px"><div class="ch"><span class="cf">lectura_sensores_for.cpp</span></div>
+  <div class="cb"><pre><span class="kw">for</span> (<span class="tp">int</span> i=<span class="num">0</span>; i&lt;numSensors; i++) {
     <span class="tp">int</span> v = detecciones[i];
-    <span class="kw">if</span> (v <span class="op">&gt;</span> keep_track)
-        sensores_det<span class="op">++</span>;
-}</pre></div>
-    </div>
-  </div>
-</div>`,
+    <span class="kw">if</span> (v <span class="op">&gt;</span> keep_track) sensores_det<span class="op">++</span>;
+}</pre></div></div></div>
+</div>
+<div class="callout green"><strong>do-while en robótica:</strong> Ejecuta al menos una vez antes de preguntar si debe seguir. Perfecto para calibración: necesitas el primer dato sí o sí para poder compararlo.</div>`,
   quiz:[
-    {q:'El loop() del robot Bluetooth usa <code>if (BT.available())</code>. ¿Por qué revisa el dato miles de veces por segundo?',
-     opts:['Porque tiene un for interno','Porque void loop() es un while(true) oculto que se ejecuta constantemente','Porque break lo reinicia','Porque setup() lo llama repetidamente'],
-     ans:1,exp:'void loop() es equivalente a un while(true). El microcontrolador lo repite miles de veces por segundo, por eso el robot nunca pierde una orden del celular.'},
-    {q:'¿Por qué el loop() del robot Autónomo NO usa BT.available()?',
-     opts:['Porque no tiene módulo Bluetooth','Porque decide con sus propios sensores — no necesita órdenes del celular para pelear','Porque Serial consume demasiada memoria','Por requisito de la competencia'],
-     ans:1,exp:'El robot Autónomo es independiente. Su loop() lee sensores con leerSensoresDigital() y calcula correcciones con pid_motor(). No usa Bluetooth.'},
-    {q:'¿Qué pasaría si olvidamos <code>intentosBusqueda++</code> dentro del while?',
-     opts:['El robot encontraría al enemigo más rápido','Solo se ejecutaría una vez','Bucle infinito: la condición 0 < 5 siempre sería true','El programa no compilaría'],
-     ans:2,exp:'Sin el ++, intentosBusqueda siempre vale 0. La condición 0 < 5 nunca se vuelve falsa — bucle infinito. El robot escanearía el mismo punto para siempre.'},
-    {q:'El for con delay(10) en el robot Bluetooth (aceleración suave), ¿para qué sirve?',
-     opts:['Para esperar la conexión Bluetooth','Para evitar tirones bruscos que dañen engranajes o patinen las llantas','Porque el ESP32 no procesa velocidades altas directamente','Por la regla de la competencia'],
-     ans:1,exp:'El for crea una rampa de aceleración gradual. Sin él, pasar de velocidad baja a 252 en un paso puede dañar la mecánica o hacer que las llantas patinen.'},
+    {q:'El loop() del robot Bluetooth usa <code>if (BT.available())</code>. ¿Por qué nunca pierde una orden?',ruta:'bt',opts:['Tiene un for interno','void loop() es un while(true) oculto que se repite miles de veces por segundo','break lo reinicia','setup() lo llama repetidamente'],ans:1,exp:'void loop() es un while(true) oculto. El microcontrolador lo repite miles de veces por segundo.'},
+    {q:'¿Para qué sirve <code>while(!BT.connected())</code> en el setup() del robot Bluetooth?',ruta:'bt',opts:['Para seleccionar la estrategia','Bucle de seguridad: el robot no empieza hasta que el teléfono se conecte','Para calibrar los sensores Sharp','Para elegir la velocidad inicial'],ans:1,exp:'while(!BT.connected()) evita que el robot ejecute lógicas si el operario aún no tiene el control del celular.'},
+    {q:'¿Qué pasaría si olvidamos <code>intentosBusqueda++</code> dentro del while?',ruta:'auto',opts:['El robot encontraría al enemigo más rápido','Solo se ejecutaría una vez','Bucle infinito: la condición 0 < 5 siempre sería true','No compilaría'],ans:2,exp:'Sin el ++, intentosBusqueda siempre vale 0. La condición 0 < 5 nunca se vuelve falsa — bucle infinito.'},
+    {q:'El for con delay(10) en aceleración suave del Bluetooth, ¿para qué sirve?',ruta:'bt',opts:['Para esperar la conexión','Evita tirones bruscos que dañen engranajes o patinen las llantas','Porque el ESP32 no procesa velocidades altas','Por requisito de competencia'],ans:1,exp:'El for crea una rampa gradual. Sin él, pasar de velocidad baja a 252 en un paso puede dañar la mecánica.'},
   ]
 },
-
-// ── 05 FUNCIONES ─────────────────────────────────
 {
   id:'funciones', nav:'Funciones', tag:'MÓDULO 05',
   title:'Dividir para vencer',
-  desc:'Las funciones organizan el código en tareas específicas. El robot Bluetooth tiene funciones de acción directa. El Autónomo tiene funciones de lectura, cálculo e inteligencia.',
-  tabs:['Teoría','Interactivo','Editor','Quiz'],
+  desc:'Las funciones organizan el código en tareas específicas. Bluetooth tiene funciones de acción directa. Autónomo tiene funciones de lectura, cálculo e inteligencia.',
+  tabs:['Teoría','Interactivo','Editor','Quiz','Taller'],
   edCode:`#include<iostream>
 using namespace std;
 
-// Funcion VOID — ejecuta, no devuelve nada
 void mostrarEstado(int lectura, float vel) {
     cout << "Sharp: " << lectura << " | PWM: " << vel << endl;
     if      (vel == 0)    cout << "Motores: DETENIDOS" << endl;
@@ -739,14 +810,12 @@ void mostrarEstado(int lectura, float vel) {
     else                  cout << "Motores: PATRULLAJE" << endl;
 }
 
-// Funcion FLOAT — calcula y devuelve resultado (solo Autonomo)
 float calcularPWM(int lectura) {
     if (lectura < 600)  return 0.0;
     if (lectura > 3000) return 250.0;
     return 150.0;
 }
 
-// Funcion VOID — interpreta orden BT (solo Bluetooth)
 void simularBotonex(char estado) {
     if      (estado == 'F') cout << "motor(Speed,Speed)   Adelante" << endl;
     else if (estado == 'B') cout << "motor(-Speed,-Speed) Atras" << endl;
@@ -770,94 +839,111 @@ int main() {
 
     return 0;
 }`,
-  edStdin:'2800\nL',
-  edHint:'Entrada 1: valor sensor. Entrada 2: letra Bluetooth.',
+  edStdin:'2800\nL', edHint:'Entrada 1: valor sensor. Entrada 2: letra Bluetooth.',
+  tallerEnunciado:`Crea dos funciones: una void para el Bluetooth que imprima el movimiento según la orden, y una float para el Autónomo que calcule y devuelva el PWM según la lectura del sensor.`,
+  tallerPasos:[
+    'Define <code>void ejecutarBT(char orden)</code> con if/else para F, B, L, R, S',
+    'Define <code>float calcPWM(int sharp)</code> que devuelva 0.0, 150.0 o 250.0 según el rango',
+    'En <code>main()</code>, captura con <code>cin</code> una orden y un valor de sensor',
+    'Llama a <code>ejecutarBT(orden)</code> y <code>float pwm = calcPWM(sharp)</code>',
+    'Imprime el PWM resultante con <code>cout</code>'
+  ],
+  tallerSolucion:`#include<iostream>
+using namespace std;
+
+void ejecutarBT(char orden) {
+    if      (orden == 'F') cout << "Adelante: motor(Speed,Speed)" << endl;
+    else if (orden == 'B') cout << "Atras: motor(-Speed,-Speed)" << endl;
+    else if (orden == 'L') cout << "Izquierda: motor(-Speed,Speed)" << endl;
+    else if (orden == 'R') cout << "Derecha: motor(Speed,-Speed)" << endl;
+    else                   cout << "Stop: motor(0,0)" << endl;
+}
+
+float calcPWM(int sharp) {
+    if (sharp < 600)  return 0.0;
+    if (sharp > 3000) return 250.0;
+    return 150.0;
+}
+
+int main() {
+    char orden = 'S';
+    int sharp = 0;
+
+    cout << "Orden BT (F/B/L/R/S): ";
+    cin >> orden;
+    cout << "Sensor Sharp (0-4095): ";
+    cin >> sharp;
+
+    ejecutarBT(orden);
+
+    float pwm = calcPWM(sharp);
+    cout << "PWM calculado: " << pwm << endl;
+
+    return 0;
+}`,
+  tallerStdin:'R\n3500',
+  predictCode:`float calcular(int x) {
+    if (x > 100) return 250.0;
+    return 0.0;
+}
+float resultado = calcular(150);
+cout << resultado << endl;`,
+  predictAns:'250',
   theory:`
 <div class="sec">Dos tipos de funciones — dos cerebros</div>
 <div class="route-split">
-  <div class="route-block bt">
-    <div class="rb-label bt"><div class="dot"></div>BLUETOOTH — funciones de acción</div>
-    <div class="rb-title">void — ejecutan, no devuelven</div>
-    <div class="rb-text">Las funciones BT son de acción pura: reciben una letra y mueven motores. <code>config_motor()</code> configura al inicio. <code>botonex()</code> interpreta la orden. No calculan nada, no usan sensores Sharp.</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">funciones_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="kw">void</span> <span class="fn">config_motor</span>() { <span class="cm">/* inicializa pines */</span> }
-
-<span class="kw">void</span> <span class="fn">botonex</span>() {
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>BLUETOOTH — funciones de acción</div>
+  <div class="rb-title">void — ejecutan, no devuelven</div>
+  <div class="rb-text"><code>config_motor()</code> configura al inicio. <code>botonex()</code> interpreta la orden. Sin sensores Sharp.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">funciones_bluetooth.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">botonex</span>() {
     <span class="kw">if</span>      (estado==<span class="str">'F'</span>) <span class="fn">motor</span>(Speed, Speed);
     <span class="kw">else if</span> (estado==<span class="str">'B'</span>) <span class="fn">motor</span>(-Speed,-Speed);
     <span class="kw">else if</span> (estado==<span class="str">'L'</span>) <span class="fn">motor</span>(-Speed, Speed);
     <span class="kw">else if</span> (estado==<span class="str">'R'</span>) <span class="fn">motor</span>(Speed,-Speed);
     <span class="kw">else if</span> (estado==<span class="str">'S'</span>) <span class="fn">motor</span>(<span class="num">0</span>, <span class="num">0</span>);
-}</pre></div>
-    </div>
-  </div>
-  <div class="route-block auto">
-    <div class="rb-label auto"><div class="dot"></div>AUTÓNOMO — funciones de lectura e inteligencia</div>
-    <div class="rb-title">void / float — leen y calculan</div>
-    <div class="rb-text">Las funciones autónomas leen sensores y hacen matemáticas. <code>leerSensoresDigital()</code> llena el arreglo. <code>pid_motor()</code> calcula la corrección de dirección. No usan char estado ni BT.read().</div>
-    <div class="cw" style="margin-top:10px">
-      <div class="ch"><span class="cf">funciones_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
-      <div class="cb"><pre><span class="cm">// Lee los 3 Sharp → llena detecciones[]</span>
-<span class="kw">void</span> <span class="fn">leerSensoresDigital</span>() {
+}</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>AUTÓNOMO — funciones de lectura e inteligencia</div>
+  <div class="rb-title">void / float — leen y calculan</div>
+  <div class="rb-text"><code>leerSensoresDigital()</code> llena detecciones[]. <code>pid_motor()</code> devuelve la corrección de dirección.</div>
+  <div class="cw" style="margin-top:10px"><div class="ch"><span class="cf">funciones_autonomo.cpp</span><button class="cc" onclick="cpCode(this)">Copiar</button></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">leerSensoresDigital</span>() {
     detecciones[<span class="num">0</span>] = <span class="fn">analogRead</span>(SENSOR_IZQ);
     detecciones[<span class="num">1</span>] = <span class="fn">analogRead</span>(SENSOR_CEN);
     detecciones[<span class="num">2</span>] = <span class="fn">analogRead</span>(SENSOR_DER);
 }
-<span class="cm">// Calcula corrección PID → devuelve float</span>
 <span class="tp">float</span> <span class="fn">pid_motor</span>(<span class="tp">float</span> kp, <span class="tp">float</span> kd) {
     <span class="kw">return</span> correccion;
 }
-<span class="cm">// LED RGB: verde=activo, rojo=detenido</span>
-<span class="kw">void</span> <span class="fn">setColor</span>(<span class="tp">int</span> r, <span class="tp">int</span> g, <span class="tp">int</span> b) { <span class="cm">/* PWM */</span> }</pre></div>
-    </div>
-  </div>
+<span class="kw">void</span> <span class="fn">setColor</span>(<span class="tp">int</span> r, <span class="tp">int</span> g, <span class="tp">int</span> b) { <span class="cm">/* LED RGB */</span> }</pre></div></div></div>
 </div>
 <div class="sec">El loop() limpio con funciones</div>
 <div class="route-split">
-  <div class="route-block bt">
-    <div class="rb-label bt"><div class="dot"></div>LOOP BLUETOOTH ORGANIZADO</div>
-    <div class="cw" style="margin-top:8px">
-      <div class="ch"><span class="cf">loop_bt_limpio.cpp</span></div>
-      <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
+  <div class="route-block bt"><div class="rb-label bt"><div class="dot"></div>LOOP BLUETOOTH ORGANIZADO</div>
+  <div class="cw" style="margin-top:8px"><div class="ch"><span class="cf">loop_bt_limpio.cpp</span></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
     estado = <span class="num">0</span>;
     <span class="kw">if</span> (<span class="fn">BT.available</span>()) {
         estado = <span class="fn">BT.read</span>();
-        <span class="fn">botonex</span>(); <span class="cm">// toda la lógica aquí</span>
+        <span class="fn">botonex</span>();
     }
-}</pre></div>
-    </div>
-  </div>
-  <div class="route-block auto">
-    <div class="rb-label auto"><div class="dot"></div>LOOP AUTÓNOMO ORGANIZADO</div>
-    <div class="cw" style="margin-top:8px">
-      <div class="ch"><span class="cf">loop_auto_limpio.cpp</span></div>
-      <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
+}</pre></div></div></div>
+  <div class="route-block auto"><div class="rb-label auto"><div class="dot"></div>LOOP AUTÓNOMO ORGANIZADO</div>
+  <div class="cw" style="margin-top:8px"><div class="ch"><span class="cf">loop_auto_limpio.cpp</span></div>
+  <div class="cb"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
     <span class="fn">leerSensoresDigital</span>();
     <span class="tp">float</span> aj = <span class="fn">pid_motor</span>(<span class="num">0.8</span>,<span class="num">0.2</span>);
     <span class="fn">motor</span>(<span class="num">150</span>+aj, <span class="num">150</span>-aj);
-}</pre></div>
-    </div>
-  </div>
+}</pre></div></div></div>
 </div>`,
   quiz:[
-    {q:'<code>void botonex()</code> es una función del robot Bluetooth. ¿Por qué su retorno es void?',
-     opts:['Devuelve la velocidad elegida','Devuelve la corrección PID','Solo ejecuta acciones físicas — no necesita devolver datos','Indica si el robot se movió con true/false'],
-     ans:2,exp:'void significa vacío — la función ejecuta el movimiento del motor pero no devuelve ningún dato al código que la llamó.'},
-    {q:'<code>float pid_motor(float kp, float kd)</code> pertenece al robot Autónomo. ¿Qué devuelve?',
-     opts:['La letra del Bluetooth','Un float con la corrección de dirección para los motores','La estrategia seleccionada','El valor del sensor central'],
-     ans:1,exp:'pid_motor() procesa la diferencia entre sensores y devuelve un float de corrección que ajusta la diferencia de velocidad entre los dos motores para rastrear al enemigo.'},
-    {q:'¿Cuál de estas funciones es EXCLUSIVA del robot Autónomo?',
-     opts:['botonex()','config_motor()','leerSensoresDigital()','acelerarSuave()'],
-     ans:2,exp:'leerSensoresDigital() lee los 3 sensores Sharp y llena detecciones[]. El robot Bluetooth no tiene sensores Sharp — nunca necesita esta función.'},
-    {q:'¿Por qué usar funciones mejora el código de competencia?',
-     opts:['El robot corre más rápido en el ring','Si algo falla, revisas la función específica en vez de 200 líneas mezcladas','El código ocupa menos memoria en el ESP32','La competencia exige funciones por reglamento'],
-     ans:1,exp:'Con funciones, el loop() queda en 3 líneas legibles. Si el robot no ataca bien, revisas pid_motor(). Si no responde al celular, revisas botonex(). No buscas el error en 200 líneas.'},
+    {q:'<code>void botonex()</code> del robot Bluetooth, ¿por qué su retorno es void?',ruta:'bt',opts:['Devuelve la velocidad','Devuelve la corrección PID','Solo ejecuta acciones físicas — no necesita devolver datos','Indica si el robot se movió'],ans:2,exp:'void significa vacío. La función ejecuta el movimiento pero no devuelve ningún dato.'},
+    {q:'<code>float pid_motor(float kp, float kd)</code>, ¿qué devuelve?',ruta:'auto',opts:['La letra del Bluetooth','Un float con la corrección de dirección para los motores','La estrategia seleccionada','El valor del sensor central'],ans:1,exp:'pid_motor() devuelve un float de corrección que ajusta la diferencia de velocidad entre los dos motores.'},
+    {q:'¿Cuál de estas funciones es EXCLUSIVA del robot Autónomo?',ruta:'auto',opts:['botonex()','config_motor()','leerSensoresDigital()','acelerarSuave()'],ans:2,exp:'leerSensoresDigital() lee los 3 sensores Sharp. El robot Bluetooth nunca necesita esta función.'},
+    {q:'¿Por qué usar funciones mejora el código de competencia?',ruta:'both',opts:['El robot corre más rápido','Si algo falla, revisas la función específica en vez de 200 líneas mezcladas','Ocupa menos memoria en el ESP32','La competencia lo exige'],ans:1,exp:'Con funciones, el loop() queda en 3 líneas. Si el robot no ataca bien, revisas pid_motor(). Si no responde al celular, revisas botonex().'},
   ]
 }
-
 ]; // fin MODS
-
 // ═══════════════════════════════════════════════════
 // ESTADO GLOBAL
 // ═══════════════════════════════════════════════════
@@ -894,12 +980,11 @@ function buildContent() {
       <p class="mod-desc">${m.desc}</p>
       <div class="tabs" id="tabs-${i}">
         ${m.tabs.map((t,ti) => `
-          <button class="tab ${ti===0?'active':''}" onclick="switchTab(${i},${ti})">${t}</button>
+          <button class="tab ${ti===0?'active':''} ${t==='Taller'?'taller-tab':''}"
+            onclick="switchTab(${i},${ti})">${t==='Taller'?'🛠 Taller':t}</button>
         `).join('')}
       </div>
-      <div id="panels-${i}">
-        ${buildAllPanels(m,i)}
-      </div>
+      <div id="panels-${i}">${buildAllPanels(m,i)}</div>
       <div class="mod-footer">
         <button class="mf-btn" onclick="goMod(${i-1})"
           style="${i===0?'visibility:hidden':''}">← Anterior</button>
@@ -912,264 +997,112 @@ function buildContent() {
 }
 
 function buildAllPanels(m, i) {
-  let panels = [];
-  m.tabs.forEach((t, ti) => {
-    const active = ti === 0 ? 'active' : '';
-    if (t === 'Teoría')      panels.push(`<div class="tab-panel ${active}" id="tp-${i}-${ti}">${m.theory}</div>`);
-    if (t === 'Interactivo') panels.push(`<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildInteractive(m,i)}</div>`);
-    if (t === 'Editor')      panels.push(`<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildEditor(m,i)}</div>`);
-    if (t === 'Quiz')        panels.push(`<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildQuiz(m,i)}</div>`);
-  });
-  return panels.join('');
+  return m.tabs.map((t,ti) => {
+    const active = ti===0?'active':'';
+    if (t==='Teoría')      return `<div class="tab-panel ${active}" id="tp-${i}-${ti}">${m.theory}</div>`;
+    if (t==='Interactivo') return `<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildInteractive(m,i)}</div>`;
+    if (t==='Editor')      return `<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildEditor(m,i)}</div>`;
+    if (t==='Quiz')        return `<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildQuiz(m,i)}</div>`;
+    if (t==='Taller')      return `<div class="tab-panel ${active}" id="tp-${i}-${ti}">${buildTaller(m,i)}</div>`;
+    return '';
+  }).join('');
 }
 
 // ═══════════════════════════════════════════════════
-// INTERACTIVE PANELS
+// PANEL: TALLER
 // ═══════════════════════════════════════════════════
-function buildInteractive(m, i) {
-  if (m.id === 'variables') return buildVarInter();
-  if (m.id === 'ifelse')    return buildIfElseInter();
-  if (m.id === 'bucles')    return buildBuclesInter();
-  if (m.id === 'funciones') return buildFnInter();
-  return '';
-}
-
-// ── VARIABLES ──
-function buildVarInter() {
+function buildTaller(m, i) {
+  const pasos = m.tallerPasos.map((p,pi) => `
+    <div class="taller-paso">
+      <div class="paso-num">${pi+1}</div>
+      <div class="paso-txt">${p}</div>
+    </div>`).join('');
   return `
-<div class="sec">Visualizador de cajas en vivo</div>
-<div class="route-split">
-
-  <div class="sim-wrap" style="border-color:rgba(0,180,216,.25);background:rgba(0,180,216,.03)">
-    <div class="sim-title bt">📱 RUTA BLUETOOTH — cajas activas</div>
-    <div class="slider-row">
-      <div class="sl-label"><span>char estado</span><span class="sl-val" id="v-bt-estado">'S'</span></div>
-      <select id="v-bt-sel" onchange="updVarBt()"
-        style="width:100%;background:var(--surf2);color:var(--text);border:1px solid var(--bdr);
-               border-radius:6px;padding:6px 10px;font-family:'JetBrains Mono',monospace;
-               font-size:13px;outline:none;margin-top:4px">
-        <option value="F">F — Adelante</option>
-        <option value="B">B — Atrás</option>
-        <option value="L">L — Izquierda</option>
-        <option value="R">R — Derecha</option>
-        <option value="S" selected>S — Stop</option>
-      </select>
-    </div>
-    <div class="slider-row">
-      <div class="sl-label"><span>int Speed</span><span class="sl-val" id="v-bt-speed">150</span></div>
-      <input type="range" min="0" max="255" value="150" id="v-bt-spd" oninput="updVarBt()">
-    </div>
-    <div id="v-bt-boxes" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
-    <div class="callout" style="margin-top:12px;font-size:12px">
-      <strong>No existen aquí:</strong> detecciones[], estrategia, goActivo, pwm_init.
-      El robot Bluetooth no los necesita.
-    </div>
+<div class="taller-wrap">
+  <div class="taller-header">
+    <div class="taller-icon">🛠</div>
+    <div class="taller-titulo">Taller en vivo — escríbelo tú</div>
   </div>
-
-  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
-    <div class="sim-title auto">🤖 RUTA AUTÓNOMA — cajas activas</div>
-    <div class="slider-row">
-      <div class="sl-label"><span>detecciones[1] central</span><span class="sl-val" id="v-au-s1">2800</span></div>
-      <input type="range" min="0" max="4095" value="2800" id="v-au-sl1" oninput="updVarAuto()">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label"><span>int estrategia</span><span class="sl-val" id="v-au-strag">1</span></div>
-      <input type="range" min="1" max="3" value="1" step="1" id="v-au-strag-sl" oninput="updVarAuto()">
-    </div>
-    <div class="go-row" style="margin-bottom:10px">
-      <span class="go-lbl">bool goActivo</span>
-      <label class="toggle">
-        <input type="checkbox" id="v-au-go" onchange="updVarAuto()">
-        <div class="toggle-track"></div>
-        <div class="toggle-thumb"></div>
-      </label>
-      <span class="go-status" id="v-au-go-st">false</span>
-    </div>
-    <div id="v-au-boxes" style="display:flex;flex-direction:column;gap:6px"></div>
-    <div class="callout green" style="margin-top:12px;font-size:12px">
-      <strong>No existen aquí:</strong> char estado, Speed, BT.available(), BT.read().
-      El robot Autónomo decide solo con sensores.
-    </div>
-  </div>
-
+  <p class="taller-desc">${m.tallerEnunciado}</p>
+  ${pasos}
 </div>
-<div style="background:var(--surf2);border-radius:var(--r);padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:4px" id="v-arr-vis"></div>`;
-}
-
-// ── IF-ELSE ──
-function buildIfElseInter() {
-  return `
-<div class="sec">Simuladores de decisión en vivo</div>
-<div class="route-split">
-
-  <div class="sim-wrap" style="border-color:rgba(0,180,216,.25);background:rgba(0,180,216,.03)">
-    <div class="sim-title bt">📱 BLUETOOTH — botonex()</div>
-    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">
-      Presiona los botones como si fueras el celular:
-    </div>
-    <div class="bt-grid">
-      <div class="bt-empty"></div>
-      <div class="bt-btn" onclick="btPress('F',this)">▲<br><span style="font-size:9px">F</span></div>
-      <div class="bt-empty"></div>
-      <div class="bt-btn" onclick="btPress('L',this)">◀<br><span style="font-size:9px">L</span></div>
-      <div class="bt-btn" onclick="btPress('S',this)">⏹<br><span style="font-size:9px">S</span></div>
-      <div class="bt-btn" onclick="btPress('R',this)">▶<br><span style="font-size:9px">R</span></div>
-      <div class="bt-empty"></div>
-      <div class="bt-btn" onclick="btPress('B',this)">▼<br><span style="font-size:9px">B</span></div>
-      <div class="bt-empty"></div>
-    </div>
-    <div class="bt-output" id="bt-out">Presiona un botón...</div>
-  </div>
-
-  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
-    <div class="sim-title auto">🤖 AUTÓNOMO — sensores Sharp + go</div>
-    <div class="slider-row">
-      <div class="sl-label">
-        <span>detecciones[1] central</span>
-        <span class="sl-val" id="ie-adc">1500</span>
-      </div>
-      <input type="range" min="0" max="4095" value="1500" id="ie-slider" oninput="updAutoSim()">
-    </div>
-    <div style="height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 15%,var(--yellow) 73%,var(--green) 100%);
-                border-radius:3px;margin-bottom:3px"></div>
-    <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);
-                font-family:'JetBrains Mono',monospace;margin-bottom:12px">
-      <span>0</span><span>600</span><span>3000</span><span>4095</span>
-    </div>
-    <div class="go-row" style="margin-bottom:12px">
-      <span class="go-lbl">digitalRead(go)</span>
-      <label class="toggle">
-        <input type="checkbox" id="ie-go" onchange="updAutoSim()">
-        <div class="toggle-track"></div>
-        <div class="toggle-thumb"></div>
-      </label>
-      <span class="go-status" id="ie-go-st">= 0 (detenido)</span>
-    </div>
-    <div class="state-box stop" id="ie-state">
-      <div class="sb-lbl">ESTADO DEL ROBOT</div>
-      <div class="sb-val stop" id="ie-sv">Activa el go para comenzar</div>
-    </div>
-    <div class="motor-row">
-      <div class="motor-col">
-        <div class="m-track"><div class="m-fill" id="ie-ml" style="width:0%;background:var(--red)"></div></div>
-        <div class="m-lbl">Motor L</div>
-      </div>
-      <div class="motor-col">
-        <div class="m-track"><div class="m-fill" id="ie-mr" style="width:0%;background:var(--red)"></div></div>
-        <div class="m-lbl">Motor R</div>
-      </div>
-    </div>
-    <div class="robot-wrap">
-      <div class="r-body stop" id="ie-rbody"><div class="r-eye stop" id="ie-reye"></div></div>
-      <div class="r-wheels">
-        <div class="r-wheel" id="ie-wl"></div>
-        <div class="r-wheel" id="ie-wr"></div>
-      </div>
-      <div class="r-caption" id="ie-cap">go inactivo</div>
+<div class="sec">Tu código</div>
+<div class="taller-editor-wrap">
+  <div class="taller-ed-bar">
+    <span class="taller-ed-file">taller_${m.id}.cpp — escribe desde cero</span>
+    <div class="ed-actions">
+      <button class="btn-rst" onclick="limpiarTaller(${i})">🗑 Limpiar</button>
+      <button class="btn-sol" onclick="toggleSolucion(${i})">💡 Ver solución</button>
+      <button class="btn-run" id="trun-${i}" onclick="runTaller(${i})">▶ Ejecutar</button>
     </div>
   </div>
-
-</div>`;
-}
-
-// ── BUCLES ──
-function buildBuclesInter() {
-  return `
-<div class="sec">Simulador visual de bucle de búsqueda (Autónomo)</div>
-<div class="route-split">
-
-  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
-    <div class="sim-title auto">🤖 CONFIGURAR WHILE DE BÚSQUEDA</div>
-    <div class="slider-row">
-      <div class="sl-label"><span>Máximo intentos</span><span class="sl-val" id="bl-max">5</span></div>
-      <input type="range" min="1" max="10" value="5" id="bl-max-sl"
-        oninput="document.getElementById('bl-max').textContent=this.value">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label"><span>Valor Sharp por defecto</span><span class="sl-val" id="bl-sv">500</span></div>
-      <input type="range" min="0" max="4095" value="500" id="bl-sv-sl"
-        oninput="document.getElementById('bl-sv').textContent=this.value">
-    </div>
-    <div style="margin-bottom:14px">
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text2)">
-        <input type="checkbox" id="bl-enemy" style="width:15px;height:15px;cursor:pointer">
-        <span>Simular enemigo detectado en intento 3</span>
-      </label>
-    </div>
-    <button class="btn-run" onclick="runBuclesSim()"
-      style="width:100%;justify-content:center;display:flex">▶ Ejecutar while</button>
+  <textarea class="ed-code" id="tcode-${i}" spellcheck="false"
+    placeholder="// Escribe tu código aquí...&#10;// Sigue los pasos del enunciado de arriba."></textarea>
+  <div class="ed-stdin">
+    <span class="stdin-lbl">Entrada (cin):</span>
+    <input class="stdin-f" id="tstdin-${i}" value="${m.tallerStdin||''}"
+      placeholder="valores separados por saltos de línea">
   </div>
-
-  <div class="out-area" style="border-radius:var(--rl);border:1px solid var(--bdr);
-       min-height:220px;max-height:300px;overflow-y:auto">
-    <div class="out-lbl">SALIDA DEL BUCLE</div>
-    <div class="out-txt idle" id="bl-out">Configura los parámetros y presiona Ejecutar.</div>
+  <div class="out-area">
+    <div class="out-lbl">SALIDA</div>
+    <div class="out-txt idle" id="tout-${i}">Escribe tu código y presiona ▶ Ejecutar.</div>
   </div>
-
 </div>
-<div class="callout" style="margin-top:14px">
-  <strong>Nota Bluetooth:</strong> El loop() BT no necesita un while de búsqueda.
-  Simplemente espera con <code>if (BT.available())</code> en cada iteración del loop().
+<div id="sol-wrap-${i}" style="display:none;margin-top:4px">
+  <div class="sec" style="margin-top:16px">Solución</div>
+  <div class="callout yellow" style="margin-bottom:10px">
+    <strong>Intenta primero tú.</strong> La solución es solo una referencia.
+  </div>
+  <div class="cw">
+    <div class="ch">
+      <span class="cf">solucion_${m.id}.cpp</span>
+      <button class="cc" onclick="copiarSolucion(${i})">Copiar</button>
+    </div>
+    <div class="cb"><pre id="sol-pre-${i}">${escHTML(m.tallerSolucion)}</pre></div>
+  </div>
+</div>
+<hr class="div" style="margin-top:24px">
+<div class="sec">Predice la salida</div>
+<div class="callout yellow" style="margin-bottom:14px">
+  <strong>Ejercicio mental:</strong> Lee el código sin ejecutarlo. ¿Qué imprimiría en consola?
+</div>
+<div class="predict-wrap">
+  <div class="predict-code">${escHTML(m.predictCode)}</div>
+  <div class="predict-input-row">
+    <span class="predict-lbl">Tu respuesta (una línea por salida):</span>
+  </div>
+  <textarea class="ed-code" id="pred-${i}" spellcheck="false"
+    style="min-height:80px;border:1px solid rgba(251,191,36,.2);border-radius:var(--r)"
+    placeholder="Escribe aquí lo que crees que imprimiría..."></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+    <button class="btn-check" onclick="checkPredict(${i})">✓ Verificar</button>
+    <button class="btn-rst"
+      onclick="document.getElementById('pred-${i}').value='';
+               document.getElementById('pdfb-${i}').style.display='none'">Limpiar</button>
+  </div>
+  <div class="predict-fb" id="pdfb-${i}"></div>
 </div>`;
 }
 
-// ── FUNCIONES ──
-function buildFnInter() {
-  return `
-<div class="sec">Visualizador de llamadas a funciones</div>
-<div class="route-split">
-
-  <div class="sim-wrap" style="border-color:rgba(0,180,216,.25);background:rgba(0,180,216,.03)">
-    <div class="sim-title bt">📱 BLUETOOTH — botonex()</div>
-    <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Simula una orden del celular:</div>
-    <select id="fn-bt-sel" onchange="updFnBt()"
-      style="width:100%;background:var(--surf2);color:var(--text);border:1px solid var(--bdr);
-             border-radius:6px;padding:7px 10px;font-family:'JetBrains Mono',monospace;
-             font-size:13px;outline:none;margin-bottom:14px">
-      <option value="F">F — Adelante</option>
-      <option value="B">B — Atrás</option>
-      <option value="L">L — Izquierda</option>
-      <option value="R">R — Derecha</option>
-      <option value="S">S — Stop</option>
-    </select>
-    <div id="fn-bt-stack" style="display:flex;flex-direction:column;gap:8px"></div>
-  </div>
-
-  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
-    <div class="sim-title auto">🤖 AUTÓNOMO — leerSensores + pid_motor()</div>
-    <div class="slider-row">
-      <div class="sl-label"><span>Sensor izquierdo [0]</span><span class="sl-val" id="fn-s0">0</span></div>
-      <input type="range" min="0" max="4095" value="0" id="fn-sl0" oninput="updFnAuto()">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label"><span>Sensor central [1]</span><span class="sl-val" id="fn-s1">2800</span></div>
-      <input type="range" min="0" max="4095" value="2800" id="fn-sl1" oninput="updFnAuto()">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label"><span>Sensor derecho [2]</span><span class="sl-val" id="fn-s2">0</span></div>
-      <input type="range" min="0" max="4095" value="0" id="fn-sl2" oninput="updFnAuto()">
-    </div>
-    <div class="slider-row">
-      <div class="sl-label"><span>kp (proporcional)</span><span class="sl-val" id="fn-kp">0.8</span></div>
-      <input type="range" min="0" max="2" value="0.8" step="0.1" id="fn-kpsl" oninput="updFnAuto()">
-    </div>
-    <div id="fn-auto-stack" style="display:flex;flex-direction:column;gap:8px;margin-top:4px"></div>
-  </div>
-
-</div>`;
+function escHTML(str) {
+  return String(str||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// ── EDITOR ──
+// ═══════════════════════════════════════════════════
+// PANEL: EDITOR
+// ═══════════════════════════════════════════════════
 function buildEditor(m, i) {
   return `
 <div class="sec">Editor de código en vivo</div>
 <div class="card" style="margin-bottom:12px">
   <p>Edita el código, escribe los valores de <code>cin</code> en el campo Entrada y presiona
-  ▶ Ejecutar. El simulador devuelve la salida exacta que produciría en consola.</p>
+  ▶ Ejecutar. El simulador local ejecuta C++ directamente en tu navegador — sin APIs externas.</p>
 </div>
 <div class="ed-wrap">
   <div class="ed-bar">
-    <span class="ed-file">${m.id}_taller.cpp</span>
+    <span class="ed-file">${m.id}_ejemplo.cpp</span>
     <div class="ed-actions">
       <button class="btn-rst" onclick="rstCode(${i})">↺ Restaurar</button>
       <button class="btn-run" id="run-${i}" onclick="runCode(${i})">▶ Ejecutar</button>
@@ -1189,9 +1122,16 @@ function buildEditor(m, i) {
 </div>`;
 }
 
-// ── QUIZ ──
+// ═══════════════════════════════════════════════════
+// PANEL: QUIZ
+// ═══════════════════════════════════════════════════
 function buildQuiz(m, i) {
   const L = ['A','B','C','D'];
+  const rutaLabel = {
+    bt:   `<span class="q-ruta bt">📱 BLUETOOTH</span>`,
+    auto: `<span class="q-ruta auto">🤖 AUTÓNOMO</span>`,
+    both: `<span class="q-ruta both">⚙ AMBAS RUTAS</span>`
+  };
   return `
 <div class="quiz-hd">
   <span class="quiz-hd-txt">Comprueba lo que aprendiste</span>
@@ -1199,7 +1139,10 @@ function buildQuiz(m, i) {
 </div>
 ${m.quiz.map((q,qi) => `
   <div class="qblock" id="qb-${i}-${qi}">
-    <div class="q-num">PREGUNTA ${qi+1} / ${m.quiz.length}</div>
+    <div class="q-meta">
+      <span class="q-num">PREGUNTA ${qi+1} / ${m.quiz.length}</span>
+      ${rutaLabel[q.ruta]||''}
+    </div>
     <div class="q-txt">${q.q}</div>
     <div class="q-opts">
       ${q.opts.map((o,oi) => `
@@ -1224,397 +1167,837 @@ ${m.quiz.map((q,qi) => `
 }
 
 // ═══════════════════════════════════════════════════
+// PANEL: INTERACTIVO
+// ═══════════════════════════════════════════════════
+function buildInteractive(m,i) {
+  if (m.id==='variables') return buildVarInter();
+  if (m.id==='ifelse')    return buildIfElseInter();
+  if (m.id==='bucles')    return buildBuclesInter();
+  if (m.id==='funciones') return buildFnInter();
+  return '';
+}
+
+function buildVarInter() {
+  return `
+<div class="sec">Visualizador de cajas en vivo</div>
+<div class="route-split">
+  <div class="sim-wrap" style="border-color:rgba(0,180,216,.25);background:rgba(0,180,216,.03)">
+    <div class="sim-title bt">📱 RUTA BLUETOOTH — cajas activas</div>
+    <div class="slider-row">
+      <div class="sl-label"><span>char estado</span><span class="sl-val" id="v-bt-estado">'S'</span></div>
+      <select id="v-bt-sel" onchange="updVarBt()"
+        style="width:100%;background:var(--surf2);color:var(--text);border:1px solid var(--bdr);
+               border-radius:6px;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;margin-top:4px">
+        <option value="F">F — Adelante</option><option value="B">B — Atrás</option>
+        <option value="L">L — Izquierda</option><option value="R">R — Derecha</option>
+        <option value="S" selected>S — Stop</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <div class="sl-label"><span>int Speed</span><span class="sl-val" id="v-bt-speed">150</span></div>
+      <input type="range" min="0" max="255" value="150" id="v-bt-spd" oninput="updVarBt()">
+    </div>
+    <div id="v-bt-boxes" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
+    <div class="callout" style="margin-top:12px;font-size:12px">
+      <strong>No existen aquí:</strong> detecciones[], estrategia, goActivo, pwm_init.
+    </div>
+  </div>
+  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
+    <div class="sim-title auto">🤖 RUTA AUTÓNOMA — cajas activas</div>
+    <div class="slider-row">
+      <div class="sl-label"><span>detecciones[1] central</span><span class="sl-val" id="v-au-s1">2800</span></div>
+      <input type="range" min="0" max="4095" value="2800" id="v-au-sl1" oninput="updVarAuto()">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label"><span>int estrategia</span><span class="sl-val" id="v-au-strag">1</span></div>
+      <input type="range" min="1" max="3" value="1" step="1" id="v-au-strag-sl" oninput="updVarAuto()">
+    </div>
+    <div class="go-row">
+      <span class="go-lbl">bool goActivo</span>
+      <label class="toggle">
+        <input type="checkbox" id="v-au-go" onchange="updVarAuto()">
+        <div class="toggle-track"></div><div class="toggle-thumb"></div>
+      </label>
+      <span class="go-status" id="v-au-go-st">false</span>
+    </div>
+    <div id="v-au-boxes" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div class="callout green" style="margin-top:12px;font-size:12px">
+      <strong>No existen aquí:</strong> char estado, Speed, BT.available(), BT.read().
+    </div>
+  </div>
+</div>
+<div style="background:var(--surf2);border-radius:var(--r);padding:14px;
+     font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:4px" id="v-arr-vis"></div>`;
+}
+
+function buildIfElseInter() {
+  return `
+<div class="sec">Simuladores de decisión en vivo</div>
+<div class="route-split">
+  <div class="sim-wrap" style="border-color:rgba(0,180,216,.25);background:rgba(0,180,216,.03)">
+    <div class="sim-title bt">📱 BLUETOOTH — botonex()</div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:12px">Presiona los botones como si fueras el celular:</p>
+    <div class="bt-grid">
+      <div class="bt-empty"></div>
+      <div class="bt-btn" onclick="btPress('F',this)">▲<br><span style="font-size:9px">F</span></div>
+      <div class="bt-empty"></div>
+      <div class="bt-btn" onclick="btPress('L',this)">◀<br><span style="font-size:9px">L</span></div>
+      <div class="bt-btn" onclick="btPress('S',this)">⏹<br><span style="font-size:9px">S</span></div>
+      <div class="bt-btn" onclick="btPress('R',this)">▶<br><span style="font-size:9px">R</span></div>
+      <div class="bt-empty"></div>
+      <div class="bt-btn" onclick="btPress('B',this)">▼<br><span style="font-size:9px">B</span></div>
+      <div class="bt-empty"></div>
+    </div>
+    <div class="bt-output" id="bt-out">Presiona un botón...</div>
+  </div>
+  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
+    <div class="sim-title auto">🤖 AUTÓNOMO — sensores Sharp + go</div>
+    <div class="slider-row">
+      <div class="sl-label"><span>detecciones[1] central</span><span class="sl-val" id="ie-adc">1500</span></div>
+      <input type="range" min="0" max="4095" value="1500" id="ie-slider" oninput="updAutoSim()">
+    </div>
+    <div style="height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 15%,var(--yellow) 73%,var(--green) 100%);border-radius:3px;margin-bottom:3px"></div>
+    <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:12px">
+      <span>0</span><span>600</span><span>3000</span><span>4095</span>
+    </div>
+    <div class="go-row" style="margin-bottom:12px">
+      <span class="go-lbl">digitalRead(go)</span>
+      <label class="toggle">
+        <input type="checkbox" id="ie-go" onchange="updAutoSim()">
+        <div class="toggle-track"></div><div class="toggle-thumb"></div>
+      </label>
+      <span class="go-status" id="ie-go-st">= 0 (detenido)</span>
+    </div>
+    <div class="state-box stop" id="ie-state">
+      <div class="sb-lbl">ESTADO DEL ROBOT</div>
+      <div class="sb-val stop" id="ie-sv">Activa el go para comenzar</div>
+    </div>
+    <div class="motor-row">
+      <div class="motor-col">
+        <div class="m-track"><div class="m-fill" id="ie-ml" style="width:0%;background:var(--red)"></div></div>
+        <div class="m-lbl">Motor L</div>
+      </div>
+      <div class="motor-col">
+        <div class="m-track"><div class="m-fill" id="ie-mr" style="width:0%;background:var(--red)"></div></div>
+        <div class="m-lbl">Motor R</div>
+      </div>
+    </div>
+    <div class="robot-wrap">
+      <div class="r-body stop" id="ie-rbody"><div class="r-eye stop" id="ie-reye"></div></div>
+      <div class="r-wheels"><div class="r-wheel" id="ie-wl"></div><div class="r-wheel" id="ie-wr"></div></div>
+      <div class="r-caption" id="ie-cap">go inactivo</div>
+    </div>
+  </div>
+</div>`;
+}
+
+function buildBuclesInter() {
+  return `
+<div class="sec">Simulador de bucle de búsqueda (Autónomo)</div>
+<div class="route-split">
+  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
+    <div class="sim-title auto">🤖 CONFIGURAR WHILE DE BÚSQUEDA</div>
+    <div class="slider-row">
+      <div class="sl-label"><span>Máximo intentos</span><span class="sl-val" id="bl-max">5</span></div>
+      <input type="range" min="1" max="10" value="5" id="bl-max-sl"
+        oninput="document.getElementById('bl-max').textContent=this.value">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label"><span>Valor Sharp por defecto</span><span class="sl-val" id="bl-sv">500</span></div>
+      <input type="range" min="0" max="4095" value="500" id="bl-sv-sl"
+        oninput="document.getElementById('bl-sv').textContent=this.value">
+    </div>
+    <div style="margin-bottom:14px">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text2)">
+        <input type="checkbox" id="bl-enemy" style="width:15px;height:15px;cursor:pointer">
+        <span>Simular enemigo detectado en intento 3</span>
+      </label>
+    </div>
+    <button class="btn-run" onclick="runBuclesSim()"
+      style="width:100%;justify-content:center;display:flex">▶ Ejecutar while</button>
+  </div>
+  <div class="out-area" style="border-radius:var(--rl);border:1px solid var(--bdr);min-height:220px;max-height:300px;overflow-y:auto">
+    <div class="out-lbl">SALIDA DEL BUCLE</div>
+    <div class="out-txt idle" id="bl-out">Configura y presiona Ejecutar.</div>
+  </div>
+</div>
+<div class="callout" style="margin-top:14px">
+  <strong>Nota Bluetooth:</strong> El loop() BT no necesita while de búsqueda —
+  espera con <code>if (BT.available())</code> en cada iteración del loop() oculto.
+</div>`;
+}
+
+function buildFnInter() {
+  return `
+<div class="sec">Visualizador de llamadas a funciones</div>
+<div class="route-split">
+  <div class="sim-wrap" style="border-color:rgba(0,180,216,.25);background:rgba(0,180,216,.03)">
+    <div class="sim-title bt">📱 BLUETOOTH — botonex()</div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:10px">Simula una orden del celular:</p>
+    <select id="fn-bt-sel" onchange="updFnBt()"
+      style="width:100%;background:var(--surf2);color:var(--text);border:1px solid var(--bdr);
+             border-radius:6px;padding:7px 10px;font-family:'JetBrains Mono',monospace;
+             font-size:13px;outline:none;margin-bottom:14px">
+      <option value="F">F — Adelante</option><option value="B">B — Atrás</option>
+      <option value="L">L — Izquierda</option><option value="R">R — Derecha</option>
+      <option value="S">S — Stop</option>
+    </select>
+    <div id="fn-bt-stack" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+  <div class="sim-wrap" style="border-color:rgba(0,230,118,.25);background:rgba(0,230,118,.03)">
+    <div class="sim-title auto">🤖 AUTÓNOMO — leerSensores + pid_motor()</div>
+    <div class="slider-row">
+      <div class="sl-label"><span>Sensor izquierdo [0]</span><span class="sl-val" id="fn-s0">0</span></div>
+      <input type="range" min="0" max="4095" value="0" id="fn-sl0" oninput="updFnAuto()">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label"><span>Sensor central [1]</span><span class="sl-val" id="fn-s1">2800</span></div>
+      <input type="range" min="0" max="4095" value="2800" id="fn-sl1" oninput="updFnAuto()">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label"><span>Sensor derecho [2]</span><span class="sl-val" id="fn-s2">0</span></div>
+      <input type="range" min="0" max="4095" value="0" id="fn-sl2" oninput="updFnAuto()">
+    </div>
+    <div class="slider-row">
+      <div class="sl-label"><span>kp (proporcional)</span><span class="sl-val" id="fn-kp">0.8</span></div>
+      <input type="range" min="0" max="2" value="0.8" step="0.1" id="fn-kpsl" oninput="updFnAuto()">
+    </div>
+    <div id="fn-auto-stack" style="display:flex;flex-direction:column;gap:8px;margin-top:4px"></div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════════════
 // NAVEGACIÓN
 // ═══════════════════════════════════════════════════
 function goMod(i) {
-  if (i < 0 || i >= MODS.length) return;
-  document.querySelectorAll('.mod-page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (i<0||i>=MODS.length) return;
+  document.querySelectorAll('.mod-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById(`mp-${i}`).classList.add('active');
   document.getElementById(`nb-${i}`).classList.add('active');
   document.getElementById('bc').textContent = MODS[i].id;
-  curMod = i;
-  window.scrollTo(0, 0);
-  updProgress();
-  setTimeout(() => initInter(i), 80);
+  curMod=i; window.scrollTo(0,0); updProgress();
+  setTimeout(()=>initInter(i),80);
 }
 
-function switchTab(mi, ti) {
-  curTab[mi] = ti;
+function switchTab(mi,ti) {
+  curTab[mi]=ti;
   document.querySelectorAll(`#panels-${mi} .tab-panel`)
-    .forEach((p,i) => p.classList.toggle('active', i === ti));
+    .forEach((p,i)=>p.classList.toggle('active',i===ti));
   document.querySelectorAll(`#tabs-${mi} .tab`)
-    .forEach((b,i) => b.classList.toggle('active', i === ti));
-  if (ti === MODS[mi].tabs.indexOf('Interactivo')) setTimeout(() => initInter(mi), 80);
+    .forEach((b,i)=>b.classList.toggle('active',i===ti));
+  if (MODS[mi].tabs[ti]==='Interactivo') setTimeout(()=>initInter(mi),80);
 }
 
 function updProgress() {
-  const pct = Math.round(done.size / MODS.length * 100);
-  document.getElementById('gbar').style.width = pct + '%';
-  document.getElementById('pct').textContent = pct + '%';
+  const pct=Math.round(done.size/MODS.length*100);
+  document.getElementById('gbar').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
 }
 
 // ═══════════════════════════════════════════════════
-// QUIZ LOGIC
+// QUIZ
 // ═══════════════════════════════════════════════════
 function ansQ(btn) {
   if (btn.disabled) return;
-  const mi = +btn.dataset.mi, qi = +btn.dataset.qi;
-  const oi = +btn.dataset.oi, ans = +btn.dataset.ans;
-  const exp = decodeURIComponent(btn.dataset.exp);
-  const block = document.getElementById(`qb-${mi}-${qi}`);
-  const fb    = document.getElementById(`qfb-${mi}-${qi}`);
-
-  block.querySelectorAll('.qopt').forEach((b,i) => {
-    b.disabled = true;
-    if (i === ans && i !== oi) b.classList.add('reveal');
+  const mi=+btn.dataset.mi, qi=+btn.dataset.qi;
+  const oi=+btn.dataset.oi, ans=+btn.dataset.ans;
+  const exp=decodeURIComponent(btn.dataset.exp);
+  const block=document.getElementById(`qb-${mi}-${qi}`);
+  const fb=document.getElementById(`qfb-${mi}-${qi}`);
+  block.querySelectorAll('.qopt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===ans&&i!==oi) b.classList.add('reveal');
   });
-  fb.style.display = 'block';
-
-  const key = `${mi}-${qi}`;
-  if (oi === ans) {
-    btn.classList.add('correct');
-    fb.className = 'q-fb ok';
-    fb.textContent = '✓ Correcto. ' + exp;
-    if (!quizSt[key]) { pts += 10; quizSt[key] = 1; }
+  fb.style.display='block';
+  const key=`${mi}-${qi}`;
+  if (oi===ans) {
+    btn.classList.add('correct'); fb.className='q-fb ok';
+    fb.textContent='✓ Correcto. '+exp;
+    if(!quizSt[key]){pts+=10;quizSt[key]=1;}
   } else {
-    btn.classList.add('wrong');
-    fb.className = 'q-fb fail';
-    fb.textContent = '✗ ' + exp;
-    if (!quizSt[key]) quizSt[key] = 0;
+    btn.classList.add('wrong'); fb.className='q-fb fail';
+    fb.textContent='✗ '+exp;
+    if(!quizSt[key]) quizSt[key]=0;
   }
-  document.getElementById('pts').textContent = 'Puntos: ' + pts;
-
-  const total    = MODS[mi].quiz.length;
-  const answered = MODS[mi].quiz.filter((_,i) => quizSt[`${mi}-${i}`] !== undefined).length;
-  if (answered === total) {
-    const ok = MODS[mi].quiz.filter((_,i) => quizSt[`${mi}-${i}`] === 1).length;
-    const sb = document.getElementById(`sb-${mi}`);
-    const sc = document.getElementById(`sc-${mi}`);
-    const sm = document.getElementById(`sm-${mi}`);
+  document.getElementById('pts').textContent='Puntos: '+pts;
+  const total=MODS[mi].quiz.length;
+  const answered=MODS[mi].quiz.filter((_,i)=>quizSt[`${mi}-${i}`]!==undefined).length;
+  if (answered===total) {
+    const ok=MODS[mi].quiz.filter((_,i)=>quizSt[`${mi}-${i}`]===1).length;
+    const sb=document.getElementById(`sb-${mi}`);
+    const sc=document.getElementById(`sc-${mi}`);
+    const sm=document.getElementById(`sm-${mi}`);
     sb.classList.add('show');
-    sc.textContent = `${ok}/${total}`;
-    sc.className = 'sc-num ' + (ok === total ? 'perf' : ok >= total/2 ? 'good' : 'bad');
-    sm.textContent = ok === total
-      ? '¡Perfecto! Módulo dominado.'
-      : ok >= total/2
-        ? 'Buen trabajo — repasa las que fallaste.'
-        : 'Revisa la teoría e intenta de nuevo.';
-    if (ok >= total/2) { done.add(mi); buildNav(); updProgress(); }
+    sc.textContent=`${ok}/${total}`;
+    sc.className='sc-num '+(ok===total?'perf':ok>=total/2?'good':'bad');
+    sm.textContent=ok===total?'¡Perfecto! Módulo dominado.':ok>=total/2?'Buen trabajo — repasa las que fallaste.':'Revisa la teoría e intenta de nuevo.';
+    if(ok>=total/2){done.add(mi);buildNav();updProgress();}
   }
 }
 
 // ═══════════════════════════════════════════════════
-// EDITOR LOGIC
+// EDITOR
 // ═══════════════════════════════════════════════════
 function rstCode(mi) {
-  document.getElementById(`code-${mi}`).value = origCode[mi];
-  const o = document.getElementById(`out-${mi}`);
-  o.textContent = 'Presiona ▶ Ejecutar para ver la salida.';
-  o.className = 'out-txt idle';
+  document.getElementById(`code-${mi}`).value=origCode[mi];
+  const o=document.getElementById(`out-${mi}`);
+  o.textContent='Presiona ▶ Ejecutar para ver la salida.';
+  o.className='out-txt idle';
+}
+function runCode(mi) {
+  ejecutarCpp(
+    document.getElementById(`code-${mi}`).value.trim(),
+    document.getElementById(`stdin-${mi}`).value.trim(),
+    `out-${mi}`, `run-${mi}`
+  );
 }
 
-async function runCode(mi) {
-  const code  = document.getElementById(`code-${mi}`).value.trim();
-  const stdin = document.getElementById(`stdin-${mi}`).value.trim();
-  const outEl = document.getElementById(`out-${mi}`);
-  const btn   = document.getElementById(`run-${mi}`);
-
-  btn.disabled = true;
-  btn.textContent = '⏳ Ejecutando...';
-  outEl.className = 'out-txt running';
-  outEl.textContent = 'Simulando compilación y ejecución...';
-
-  const prompt = `Eres un compilador y ejecutor de C++ estándar. Tu única tarea es ejecutar mentalmente el siguiente código y mostrar EXACTAMENTE la salida que produciría en consola. Sin explicaciones, sin texto adicional.
-
-Valores de entrada para cin (uno por línea):
-${stdin || '(ninguno)'}
-
-REGLAS ESTRICTAS:
-- Responde SOLO con la salida exacta línea por línea
-- Si hay error: ERROR: [descripción breve en una línea]
-- Cero texto antes ni después
-- No uses comillas ni backticks
-
-CÓDIGO:
-\`\`\`cpp
-${code}
-\`\`\``;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 800,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    const data = await res.json();
-    const text = (data.content || []).map(b => b.text || '').join('').trim();
-    outEl.className = text.startsWith('ERROR') ? 'out-txt err' : 'out-txt ok';
-    outEl.textContent = text || '(sin salida)';
-  } catch(e) {
-    outEl.className = 'out-txt err';
-    outEl.textContent = 'Error de conexión con el simulador.';
+// ═══════════════════════════════════════════════════
+// TALLER
+// ═══════════════════════════════════════════════════
+function limpiarTaller(mi) {
+  document.getElementById(`tcode-${mi}`).value='';
+  const o=document.getElementById(`tout-${mi}`);
+  o.textContent='Escribe tu código y presiona ▶ Ejecutar.';
+  o.className='out-txt idle';
+}
+function runTaller(mi) {
+  const code=document.getElementById(`tcode-${mi}`).value.trim();
+  const stdinEl=document.getElementById(`tstdin-${mi}`);
+  const stdin=stdinEl?stdinEl.value.trim():'';
+  if(!code){
+    const o=document.getElementById(`tout-${mi}`);
+    o.textContent='Escribe tu código primero.'; o.className='out-txt err'; return;
   }
-  btn.disabled = false;
-  btn.textContent = '▶ Ejecutar';
+  ejecutarCpp(code,stdin,`tout-${mi}`,`trun-${mi}`);
 }
-
-function cpCode(btn) {
-  const pre = btn.closest('.cw').querySelector('pre');
-  navigator.clipboard.writeText(pre.innerText).then(() => {
-    btn.textContent = '¡Copiado!';
-    btn.classList.add('ok');
-    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800);
+function toggleSolucion(mi) {
+  const wrap=document.getElementById(`sol-wrap-${mi}`);
+  if(wrap.style.display==='none'){
+    wrap.style.display='block';
+    pts=Math.max(0,pts-5);
+    document.getElementById('pts').textContent='Puntos: '+pts;
+  } else { wrap.style.display='none'; }
+}
+function copiarSolucion(mi) {
+  const pre=document.getElementById(`sol-pre-${mi}`);
+  navigator.clipboard.writeText(pre.textContent).then(()=>{
+    const btn=pre.closest('.cw').querySelector('.cc');
+    if(btn){btn.textContent='¡Copiado!';btn.classList.add('ok');
+      setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('ok');},1800);}
   });
 }
 
 // ═══════════════════════════════════════════════════
-// INTERACTIVE DEMOS
+// PREDICE LA SALIDA
 // ═══════════════════════════════════════════════════
-function initInter(mi) {
-  const id = MODS[mi].id;
-  if (id === 'variables') { updVarBt(); updVarAuto(); }
-  if (id === 'ifelse')    { updAutoSim(); }
-  if (id === 'funciones') { updFnBt(); updFnAuto(); }
+function checkPredict(mi) {
+  const resp=document.getElementById(`pred-${mi}`).value.trim();
+  const correcto=MODS[mi].predictAns.trim();
+  const fb=document.getElementById(`pdfb-${mi}`);
+  fb.style.display='block';
+  const norm=s=>s.replace(/\r\n/g,'\n').replace(/\r/g,'\n').trim();
+  if(norm(resp)===norm(correcto)){
+    fb.className='predict-fb ok';
+    fb.textContent='✓ ¡Correcto! La salida es exactamente esa.';
+    pts+=5; document.getElementById('pts').textContent='Puntos: '+pts;
+  } else {
+    fb.className='predict-fb fail';
+    fb.innerHTML=`✗ No es exactamente esa. La salida correcta es:<br><br><code style="white-space:pre">${escHTML(correcto)}</code>`;
+  }
 }
 
-// ── Helpers ──
-function varBox(type, name, val, color) {
-  return `
-  <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:7px;
-              padding:7px 12px;display:flex;align-items:center;justify-content:space-between;
-              font-family:'JetBrains Mono',monospace;font-size:11.5px">
+// ═══════════════════════════════════════════════════
+// EJECUTOR C++ LOCAL — sin APIs externas
+// Transpila C++ educativo a JavaScript y lo ejecuta
+// en el navegador. Soporta: cout/cin, int/float/bool/
+// char/string, arreglos simples, if/else/else-if,
+// while/for con llaves, funciones con return.
+// ═══════════════════════════════════════════════════
+function ejecutarCpp(code, stdin, outId, btnId) {
+  const outEl=document.getElementById(outId);
+  const btn=document.getElementById(btnId);
+  if(!outEl||!btn) return;
+  btn.disabled=true; btn.textContent='⏳...';
+  outEl.className='out-txt running';
+  outEl.textContent='Ejecutando C++ localmente...';
+  setTimeout(()=>{
+    try {
+      const text=runCppMini(code, stdin);
+      outEl.className=text.startsWith('ERROR')?'out-txt err':'out-txt ok';
+      outEl.textContent=text||'(sin salida)';
+    } catch(e) {
+      outEl.className='out-txt err';
+      outEl.textContent='ERROR: '+(e&&e.message?e.message:String(e));
+    }
+    btn.disabled=false; btn.textContent='▶ Ejecutar';
+  }, 40);
+}
+
+// ─── NÚCLEO DEL MINI-COMPILADOR ──────────────────
+function runCppMini(code, stdin) {
+  const js=transpileCppToJs(code);
+  const inputs=tokenizeStdin(stdin);
+  let output='', loopCount=0;
+  const LOOP_LIMIT=20000;
+
+  // __cin: maneja char literals, números, bool, strings
+  function __cin() {
+    if(!inputs.length)
+      throw new Error('Falta entrada para cin — escribe los valores en el campo Entrada.');
+    const raw=inputs.shift();
+    // char literal de un solo carácter (sin comillas en el token)
+    if(raw.length===1 && /[A-Za-z]/.test(raw)) return raw;
+    if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) return Number(raw);
+    if(raw==='true') return true;
+    if(raw==='false') return false;
+    return raw;
+  }
+
+  // __format: bool → "1"/"0", resto → String
+  function __format(v) {
+    if(v===undefined||v===null) return '';
+    if(typeof v==='boolean') return v?'1':'0';
+    // floats: si termina en .0 lo mostramos completo
+    if(typeof v==='number') {
+      const s=String(v);
+      return s;
+    }
+    return String(v);
+  }
+
+  function __cout(...parts) { output+=parts.map(__format).join(''); }
+
+  function __guardLoop() {
+    if(++loopCount>LOOP_LIMIT)
+      throw new Error('Límite de iteraciones superado — ¿hay un bucle infinito?');
+  }
+
+  try {
+    const fn=new Function('__cin','__cout','__guardLoop',
+      js+'\nif(typeof main!=="function") throw new Error("No se encontró int main().");\nmain();'
+    );
+    fn(__cin,__cout,__guardLoop);
+    return output.replace(/\n$/,'');
+  } catch(err) {
+    const msg=err&&err.message?err.message:String(err);
+    // Errores conocidos: los re-lanzamos directamente
+    if(msg.startsWith('Falta entrada')||msg.startsWith('Límite')||msg.startsWith('No se encontró'))
+      throw err;
+    // Error de transpilación/JS: mensaje pedagógico
+    throw new Error(formatCppError(msg, js));
+  }
+}
+
+function formatCppError(msg, js) {
+  // Traduce errores JS comunes a mensajes C++ comprensibles
+  if(/is not defined/.test(msg)) {
+    const v=msg.match(/(\w+) is not defined/);
+    return v ? `Variable '${v[1]}' no declarada. ¿Olvidaste el tipo? Ej: int ${v[1]} = 0;` : msg;
+  }
+  if(/is not a function/.test(msg)) {
+    const f=msg.match(/(\w+) is not a function/);
+    return f ? `'${f[1]}' no es una función. Revisa que esté definida antes de main().` : msg;
+  }
+  if(/Cannot read prop/.test(msg)||/undefined/.test(msg))
+    return 'Error de ejecución: posible acceso a variable no inicializada o índice de arreglo inválido.';
+  if(/SyntaxError/.test(msg))
+    return 'Error de sintaxis en el código. Revisa llaves {}, paréntesis () y punto y coma ;';
+  return 'Error al ejecutar: '+msg;
+}
+
+function tokenizeStdin(stdin) {
+  // Divide por espacios y saltos de línea, preserva chars
+  return String(stdin||'')
+    .replace(/\\n/g,'\n')
+    .split(/[\s\n]+/)
+    .map(s=>s.trim())
+    .filter(Boolean);
+}
+
+// ─── ELIMINAR COMENTARIOS ────────────────────────
+function stripComments(src) {
+  let out='', i=0, inStr=false, inChar=false, esc=false;
+  while(i<src.length){
+    const c=src[i], n=src[i+1];
+    if(esc){out+=c;esc=false;i++;continue;}
+    if((inStr||inChar)&&c==='\\'){out+=c;esc=true;i++;continue;}
+    if(!inChar&&c==='"'){inStr=!inStr;out+=c;i++;continue;}
+    if(!inStr&&c==="'"){inChar=!inChar;out+=c;i++;continue;}
+    if(!inStr&&!inChar&&c==='/'&&n==='/'){
+      while(i<src.length&&src[i]!=='\n')i++;
+      out+='\n';continue;
+    }
+    if(!inStr&&!inChar&&c==='/'&&n==='*'){
+      i+=2;
+      while(i<src.length&&!(src[i]==='*'&&src[i+1]==='/'))i++;
+      i+=2;continue;
+    }
+    out+=c;i++;
+  }
+  return out;
+}
+
+// ─── UTILIDADES DE PARSING ───────────────────────
+function isIdChar(ch){ return /[A-Za-z0-9_]/.test(ch||''); }
+
+function wordAt(src,i,word){
+  return src.slice(i,i+word.length)===word &&
+    !isIdChar(src[i-1]) && !isIdChar(src[i+word.length]);
+}
+
+function findSemicolon(src,i){
+  let inStr=false,inChar=false,esc=false;
+  for(let j=i;j<src.length;j++){
+    const c=src[j];
+    if(esc){esc=false;continue;}
+    if((inStr||inChar)&&c==='\\'){esc=true;continue;}
+    if(!inChar&&c==='"'){inStr=!inStr;continue;}
+    if(!inStr&&c==="'"){inChar=!inChar;continue;}
+    if(!inStr&&!inChar&&c===';') return j;
+  }
+  return -1;
+}
+
+// Split por operador respetando strings/chars/paréntesis
+function splitOp(text, op) {
+  const parts=[], oLen=op.length;
+  let cur='', inStr=false, inChar=false, esc=false, depth=0;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(esc){cur+=c;esc=false;continue;}
+    if((inStr||inChar)&&c==='\\'){cur+=c;esc=true;continue;}
+    if(!inChar&&c==='"'){inStr=!inStr;cur+=c;continue;}
+    if(!inStr&&c==="'"){inChar=!inChar;cur+=c;continue;}
+    if(!inStr&&!inChar&&(c==='('||c==='[')){depth++;cur+=c;continue;}
+    if(!inStr&&!inChar&&(c===')'||c===']')){depth--;cur+=c;continue;}
+    if(!inStr&&!inChar&&depth===0&&text.slice(i,i+oLen)===op){
+      parts.push(cur.trim()); cur=''; i+=oLen-1; continue;
+    }
+    cur+=c;
+  }
+  parts.push(cur.trim());
+  return parts.filter(p=>p!=='');
+}
+
+// ─── CONVERSIÓN cout / cin ───────────────────────
+function convertCout(chain){
+  let text=chain.trim();
+  if(text.startsWith('<<')) text=text.slice(2);
+  const parts=splitOp(text,'<<').map(p=>{
+    const t=p.trim();
+    if(t==='endl') return '"\\n"';
+    // char literal 'X' → preservar como string "X"
+    if(/^'.'$/.test(t)) return `"${t[1]}"`;
+    return t;
+  });
+  return '__cout('+( parts.length?parts.join(','):'""' )+');';
+}
+
+function convertCin(chain){
+  let text=chain.trim();
+  if(text.startsWith('>>')) text=text.slice(2);
+  return splitOp(text,'>>').map(t=>t.trim()+'=__cin();').join('\n');
+}
+
+// ─── REEMPLAZAR cout / cin EN EL FUENTE ─────────
+function replaceIO(src){
+  let out='', i=0, inStr=false, inChar=false, esc=false;
+  while(i<src.length){
+    const c=src[i];
+    if(esc){out+=c;esc=false;i++;continue;}
+    if((inStr||inChar)&&c==='\\'){out+=c;esc=true;i++;continue;}
+    if(!inChar&&c==='"'){inStr=!inStr;out+=c;i++;continue;}
+    if(!inStr&&c==="'"){inChar=!inChar;out+=c;i++;continue;}
+    if(!inStr&&!inChar&&wordAt(src,i,'cout')){
+      const end=findSemicolon(src,i);
+      if(end<0) throw new Error('cout sin punto y coma.');
+      out+=convertCout(src.slice(i+4,end));
+      i=end+1; continue;
+    }
+    if(!inStr&&!inChar&&wordAt(src,i,'cin')){
+      const end=findSemicolon(src,i);
+      if(end<0) throw new Error('cin sin punto y coma.');
+      out+=convertCin(src.slice(i+3,end));
+      i=end+1; continue;
+    }
+    out+=c; i++;
+  }
+  return out;
+}
+
+// ─── CONVERTIR PARÁMETROS DE FUNCIÓN ────────────
+function convertParams(params){
+  if(!params.trim()) return '';
+  return params.split(',').map(p=>
+    p.trim()
+     .replace(/\bconst\s+/g,'')
+     .replace(/\b(?:int|float|double|bool|char|string|void)\s*[&*]?\s*/g,'')
+     .replace(/\[\s*\]/g,'')
+     .trim()
+  ).filter(Boolean).join(', ');
+}
+
+// ─── TRANSPILADOR PRINCIPAL ──────────────────────
+function transpileCppToJs(code){
+  let src=stripComments(code);
+
+  // Eliminar directivas de preprocesador y using
+  src=src.replace(/#include[^\n]*(\n|$)/g,'');
+  src=src.replace(/#\w+[^\n]*(\n|$)/g,'');
+  src=src.replace(/using\s+namespace\s+\w+\s*;/g,'');
+
+  // Reemplazar cout / cin
+  src=replaceIO(src);
+
+  // ── Funciones: int f(int x, float y) { → function f(x, y) {
+  src=src.replace(
+    /\b(?:int|float|double|bool|char|void|string)\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*\{/g,
+    (_,name,params)=>`function ${name}(${convertParams(params)}) {`
+  );
+
+  // ── Arreglos con inicializador: int a[3] = {1,2,3};
+  src=src.replace(
+    /\b(?:int|float|double|bool|char|string)\s+([A-Za-z_]\w*)\s*\[\s*\d*\s*\]\s*=\s*\{([^}]*)\}\s*;/g,
+    (_,name,vals)=>`let ${name} = [${vals}];`
+  );
+  // ── Arreglos sin inicializador: int a[5];
+  src=src.replace(
+    /\b(?:int|float|double|bool|char|string)\s+([A-Za-z_]\w*)\s*\[\s*(\d+)\s*\]\s*;/g,
+    (_,name,size)=>`let ${name} = Array(${Number(size)}).fill(0);`
+  );
+
+  // ── for con tipo: for(int i=0;...) → for(let i=0;...)
+  src=src.replace(
+    /\bfor\s*\(\s*(?:int|float|double|bool|char|string)\s+/g,
+    'for (let '
+  );
+
+  // ── Declaraciones con inicializador múltiple:
+  //    int a = 1, b = 2;  →  let a = 1; let b = 2;
+  src=src.replace(
+    /\b(int|float|double|bool|char|string)\s+((?:[A-Za-z_]\w*\s*=\s*[^,;]+,?\s*)+);/g,
+    (_,_type,rest)=>{
+      return rest.split(',')
+        .map(s=>s.trim())
+        .filter(Boolean)
+        .map(s=>`let ${s};`)
+        .join('\n');
+    }
+  );
+  // ── Declaraciones simples sin inicializador: int x;
+  src=src.replace(
+    /\b(?:int|float|double|bool|char|string)\s+([A-Za-z_]\w*)\s*;/g,
+    (_,name)=>`let ${name};`
+  );
+
+  // ── char literals en comparaciones: == 'F' → === 'F'
+  // (JS ya maneja comillas simples como strings de un char)
+  src=src.replace(/==\s*'(.)'/g, "=== '$1'");
+  src=src.replace(/!=\s*'(.)'/g, "!== '$1'");
+
+  // ── Protección de bucles (solo con llaves)
+  src=src.replace(/\bwhile\s*\(([^)]*)\)\s*\{/g, 'while($1){__guardLoop();');
+  src=src.replace(/\bfor\s*\(([^)]*)\)\s*\{/g,   'for($1){__guardLoop();');
+
+  return src;
+}
+
+// ─── COPIAR CÓDIGO ───────────────────────────────
+function cpCode(btn){
+  const pre=btn.closest('.cw').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='¡Copiado!'; btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('ok');},1800);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// INTERACTIVOS
+// ═══════════════════════════════════════════════════
+function initInter(mi){
+  const id=MODS[mi].id;
+  if(id==='variables'){updVarBt();updVarAuto();}
+  if(id==='ifelse')   {updAutoSim();}
+  if(id==='funciones'){updFnBt();updFnAuto();}
+}
+
+function varBox(type,name,val,color){
+  return `<div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:7px;
+    padding:7px 12px;display:flex;align-items:center;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px">
     <span style="color:${color}">${type}</span>
     <span style="color:var(--text2)">${name}</span>
-    <span style="background:var(--surf3);padding:2px 8px;border-radius:4px;
-                 color:#fff;font-weight:600">${val}</span>
+    <span style="background:var(--surf3);padding:2px 8px;border-radius:4px;color:#fff;font-weight:600">${val}</span>
   </div>`;
 }
 
-function fnCard(name, input, output, color) {
-  return `
-  <div style="background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);
-              padding:10px 13px;border-left:3px solid ${color}">
-    <div style="font-size:12px;font-family:'JetBrains Mono',monospace;color:${color};
-                font-weight:600;margin-bottom:5px">${name}</div>
-    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3)">
-      entrada: <span style="color:var(--text2)">${input}</span></div>
-    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3);margin-top:2px">
-      retorno: <span style="color:${color}">${output}</span></div>
+function fnCard(name,input,output,color){
+  return `<div style="background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);
+    padding:10px 13px;border-left:3px solid ${color}">
+    <div style="font-size:12px;font-family:'JetBrains Mono',monospace;color:${color};font-weight:600;margin-bottom:5px">${name}</div>
+    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3)">entrada: <span style="color:var(--text2)">${input}</span></div>
+    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text3);margin-top:2px">retorno: <span style="color:${color}">${output}</span></div>
   </div>`;
 }
 
-// ── VARIABLES BT ──
-function updVarBt() {
-  const estado = document.getElementById('v-bt-sel')?.value || 'S';
-  const speed  = document.getElementById('v-bt-spd')?.value || 150;
-  const eEl = document.getElementById('v-bt-estado');
-  const sEl = document.getElementById('v-bt-speed');
-  if (eEl) eEl.textContent = `'${estado}'`;
-  if (sEl) sEl.textContent = speed;
-  const b = document.getElementById('v-bt-boxes');
-  if (b) b.innerHTML =
-    varBox('char', 'estado', `'${estado}'`, 'var(--bt)') +
-    varBox('int',  'Speed',  speed,         'var(--orange)');
+function updVarBt(){
+  const estado=document.getElementById('v-bt-sel')?.value||'S';
+  const speed=document.getElementById('v-bt-spd')?.value||150;
+  const eEl=document.getElementById('v-bt-estado');
+  const sEl=document.getElementById('v-bt-speed');
+  if(eEl)eEl.textContent=`'${estado}'`;
+  if(sEl)sEl.textContent=speed;
+  const b=document.getElementById('v-bt-boxes');
+  if(b)b.innerHTML=varBox('char','estado',`'${estado}'`,'var(--bt)')+varBox('int','Speed',speed,'var(--orange)');
 }
 
-// ── VARIABLES AUTO ──
-function updVarAuto() {
-  const s1    = parseInt(document.getElementById('v-au-sl1')?.value || 2800);
-  const strag = parseInt(document.getElementById('v-au-strag-sl')?.value || 1);
-  const go    = document.getElementById('v-au-go')?.checked || false;
-  const s1El  = document.getElementById('v-au-s1');
-  const stEl  = document.getElementById('v-au-strag');
-  const goSt  = document.getElementById('v-au-go-st');
-  if (s1El) s1El.textContent = s1;
-  if (stEl) stEl.textContent = strag;
-  if (goSt) { goSt.textContent = go ? 'true' : 'false'; goSt.className = 'go-status' + (go ? ' on' : ''); }
-
-  const s0 = Math.floor(s1 * 0.3);
-  const s2 = Math.floor(s1 * 0.5);
-  const b  = document.getElementById('v-au-boxes');
-  if (b) b.innerHTML =
-    varBox('int',   'detecciones[0]', s0,            'var(--auto)') +
-    varBox('int',   'detecciones[1]', s1,            'var(--auto)') +
-    varBox('int',   'detecciones[2]', s2,            'var(--auto)') +
-    varBox('int',   'estrategia',     strag,          'var(--orange)') +
-    varBox('bool',  'goActivo',       go?'true':'false', 'var(--purple)') +
-    varBox('float', 'pwm_init',       '150.0',        'var(--yellow)');
-
-  const arr = document.getElementById('v-arr-vis');
-  if (arr) {
-    const p0 = (s0/4095*100).toFixed(0);
-    const p1 = (s1/4095*100).toFixed(0);
-    const p2 = (s2/4095*100).toFixed(0);
-    arr.innerHTML = `
-      <div style="color:var(--auto);margin-bottom:8px;font-size:12px">
-        int detecciones[3] = {${s0}, ${s1}, ${s2}};
-      </div>
-      <div style="display:flex;gap:10px">
-        ${[['[0] Izquierdo',s0,p0],['[1] Central',s1,p1],['[2] Derecho',s2,p2]].map(([l,v,p]) => `
-        <div style="flex:1;text-align:center">
-          <div style="font-size:10px;color:var(--text3);margin-bottom:4px">${l}</div>
-          <div style="height:50px;background:var(--surf);border-radius:4px;overflow:hidden;
-                      position:relative;border:1px solid var(--bdr)">
-            <div style="position:absolute;bottom:0;width:100%;height:${p}%;
-                         background:var(--auto);opacity:.7;transition:height .3s"></div>
-          </div>
-          <div style="font-size:11px;color:var(--text2);margin-top:3px">${v}</div>
-        </div>`).join('')}
-      </div>`;
+function updVarAuto(){
+  const s1=parseInt(document.getElementById('v-au-sl1')?.value||2800);
+  const strag=parseInt(document.getElementById('v-au-strag-sl')?.value||1);
+  const go=document.getElementById('v-au-go')?.checked||false;
+  const s1El=document.getElementById('v-au-s1');
+  const stEl=document.getElementById('v-au-strag');
+  const goSt=document.getElementById('v-au-go-st');
+  if(s1El)s1El.textContent=s1;
+  if(stEl)stEl.textContent=strag;
+  if(goSt){goSt.textContent=go?'true':'false';goSt.className='go-status'+(go?' on':'');}
+  const s0=Math.floor(s1*.3), s2=Math.floor(s1*.5);
+  const b=document.getElementById('v-au-boxes');
+  if(b)b.innerHTML=
+    varBox('int','detecciones[0]',s0,'var(--auto)')+
+    varBox('int','detecciones[1]',s1,'var(--auto)')+
+    varBox('int','detecciones[2]',s2,'var(--auto)')+
+    varBox('int','estrategia',strag,'var(--orange)')+
+    varBox('bool','goActivo',go?'true':'false','var(--purple)')+
+    varBox('float','pwm_init','150.0','var(--yellow)');
+  const arr=document.getElementById('v-arr-vis');
+  if(arr){
+    const p0=(s0/4095*100).toFixed(0),p1=(s1/4095*100).toFixed(0),p2=(s2/4095*100).toFixed(0);
+    arr.innerHTML=`<div style="color:var(--auto);margin-bottom:8px;font-size:12px">int detecciones[3] = {${s0}, ${s1}, ${s2}};</div>
+    <div style="display:flex;gap:10px">
+      ${[['[0] Izq',s0,p0],['[1] Central',s1,p1],['[2] Der',s2,p2]].map(([l,v,p])=>`
+      <div style="flex:1;text-align:center">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:4px">${l}</div>
+        <div style="height:50px;background:var(--surf);border-radius:4px;overflow:hidden;position:relative;border:1px solid var(--bdr)">
+          <div style="position:absolute;bottom:0;width:100%;height:${p}%;background:var(--auto);opacity:.7;transition:height .3s"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:3px">${v}</div>
+      </div>`).join('')}
+    </div>`;
   }
 }
 
-// ── BLUETOOTH BUTTONS ──
-let btTimeout = null;
-function btPress(letra, el) {
-  if (btTimeout) clearTimeout(btTimeout);
-  document.querySelectorAll('.bt-btn').forEach(b => b.classList.remove('pressed'));
+let btTimeout=null;
+function btPress(letra,el){
+  if(btTimeout)clearTimeout(btTimeout);
+  document.querySelectorAll('.bt-btn').forEach(b=>b.classList.remove('pressed'));
   el.classList.add('pressed');
-  const map = {
-    F: { motor:'motor(Speed, Speed)',   desc:'Adelante ↑',   color:'var(--auto)' },
-    B: { motor:'motor(-Speed, -Speed)', desc:'Atrás ↓',      color:'var(--red)'  },
-    L: { motor:'motor(-Speed, Speed)',  desc:'Izquierda ←',  color:'var(--bt)'   },
-    R: { motor:'motor(Speed, -Speed)',  desc:'Derecha →',    color:'var(--bt)'   },
-    S: { motor:'motor(0, 0)',           desc:'Stop ⏹',       color:'var(--text3)'}
+  const map={
+    F:{motor:'motor(Speed, Speed)',   desc:'Adelante ↑'},
+    B:{motor:'motor(-Speed, -Speed)', desc:'Atrás ↓'},
+    L:{motor:'motor(-Speed, Speed)',  desc:'Izquierda ←'},
+    R:{motor:'motor(Speed, -Speed)',  desc:'Derecha →'},
+    S:{motor:'motor(0, 0)',           desc:'Stop ⏹'}
   };
-  const m   = map[letra];
-  const out = document.getElementById('bt-out');
-  if (out) out.textContent =
-    `estado = '${letra}'  →  botonex()\n` +
-    `if (estado == '${letra}')\n` +
-    `    ${m.motor}\n` +
-    `// ${m.desc}`;
-  btTimeout = setTimeout(() => el.classList.remove('pressed'), 900);
+  const m=map[letra];
+  const out=document.getElementById('bt-out');
+  if(out)out.textContent=`estado = '${letra}'  →  botonex()\nif (estado == '${letra}')\n    ${m.motor}\n// ${m.desc}`;
+  btTimeout=setTimeout(()=>el.classList.remove('pressed'),900);
 }
 
-// ── AUTO SENSOR SIM ──
-function updAutoSim() {
-  const val = parseInt(document.getElementById('ie-slider')?.value || 1500);
-  const go  = document.getElementById('ie-go')?.checked || false;
-  const adcEl = document.getElementById('ie-adc');
-  const goSt  = document.getElementById('ie-go-st');
-  if (adcEl) adcEl.textContent = val;
-  if (goSt) {
-    goSt.textContent  = go ? '= 1 (activo)' : '= 0 (detenido)';
-    goSt.className    = 'go-status' + (go ? ' on' : '');
-  }
-
-  let state, cls, pwm, cap;
-  if (!go)          { state='Esperando go...';    cls='stop';   pwm=0;   cap='go inactivo'; }
-  else if (val<600) { state='Motor DETENIDO';      cls='stop';   pwm=0;   cap='Sin enemigo'; }
-  else if (val>3000){ state='¡ATAQUE!';            cls='attack'; pwm=250; cap='¡Enemigo!'; }
-  else if (val<=1000){ state='Girando / buscando'; cls='turn';   pwm=120; cap='Buscando...'; }
-  else              { state='Patrullaje';           cls='patrol'; pwm=150; cap='Aproximando'; }
-
-  const pct   = (pwm / 255 * 100).toFixed(0);
-  const color = cls==='attack'?'var(--green)':cls==='patrol'?'var(--yellow)':cls==='turn'?'var(--purple)':'var(--red)';
-
-  const sb  = document.getElementById('ie-state');
-  const sv  = document.getElementById('ie-sv');
-  const ml  = document.getElementById('ie-ml');
-  const mr  = document.getElementById('ie-mr');
-  const rb  = document.getElementById('ie-rbody');
-  const re  = document.getElementById('ie-reye');
-  const wl  = document.getElementById('ie-wl');
-  const wr  = document.getElementById('ie-wr');
-  const cap_el = document.getElementById('ie-cap');
-
-  if (sb) sb.className = `state-box ${cls}`;
-  if (sv) { sv.textContent = state; sv.className = `sb-val ${cls}`; }
-  if (ml) { ml.style.width = pct + '%'; ml.style.background = color; }
-  if (mr) { mr.style.width = pct + '%'; mr.style.background = color; }
-  if (rb) rb.className = `r-body ${cls}`;
-  if (re) re.className = `r-eye ${cls}`;
-  const spin = cls==='attack'?'fast': cls==='patrol'||cls==='turn'?'spin':'';
-  if (wl) wl.className = `r-wheel ${spin}`;
-  if (wr) wr.className = `r-wheel ${spin}`;
-  if (cap_el) cap_el.textContent = cap;
+function updAutoSim(){
+  const val=parseInt(document.getElementById('ie-slider')?.value||1500);
+  const go=document.getElementById('ie-go')?.checked||false;
+  const adcEl=document.getElementById('ie-adc');
+  const goSt=document.getElementById('ie-go-st');
+  if(adcEl)adcEl.textContent=val;
+  if(goSt){goSt.textContent=go?'= 1 (activo)':'= 0 (detenido)';goSt.className='go-status'+(go?' on':'');}
+  let state,cls,pwm,cap;
+  if(!go)          {state='Esperando go...';    cls='stop';  pwm=0;  cap='go inactivo';}
+  else if(val<600) {state='Motor DETENIDO';      cls='stop';  pwm=0;  cap='Sin enemigo';}
+  else if(val>3000){state='¡ATAQUE!';            cls='attack';pwm=250;cap='¡Enemigo!';}
+  else if(val<=1000){state='Girando/buscando';   cls='turn';  pwm=120;cap='Buscando...';}
+  else             {state='Patrullaje';           cls='patrol';pwm=150;cap='Aproximando';}
+  const pct=(pwm/255*100).toFixed(0);
+  const color=cls==='attack'?'var(--green)':cls==='patrol'?'var(--yellow)':cls==='turn'?'var(--purple)':'var(--red)';
+  const sb=document.getElementById('ie-state'),sv=document.getElementById('ie-sv');
+  const ml=document.getElementById('ie-ml'),mr=document.getElementById('ie-mr');
+  const rb=document.getElementById('ie-rbody'),re=document.getElementById('ie-reye');
+  const wl=document.getElementById('ie-wl'),wr=document.getElementById('ie-wr');
+  const capEl=document.getElementById('ie-cap');
+  if(sb)sb.className=`state-box ${cls}`;
+  if(sv){sv.textContent=state;sv.className=`sb-val ${cls}`;}
+  if(ml){ml.style.width=pct+'%';ml.style.background=color;}
+  if(mr){mr.style.width=pct+'%';mr.style.background=color;}
+  if(rb)rb.className=`r-body ${cls}`;
+  if(re)re.className=`r-eye ${cls}`;
+  const spin=cls==='attack'?'fast':cls==='patrol'||cls==='turn'?'spin':'';
+  if(wl)wl.className=`r-wheel ${spin}`;
+  if(wr)wr.className=`r-wheel ${spin}`;
+  if(capEl)capEl.textContent=cap;
 }
 
-// ── BUCLES SIM ──
-async function runBuclesSim() {
-  const max   = parseInt(document.getElementById('bl-max-sl').value);
-  const sv    = parseInt(document.getElementById('bl-sv-sl').value);
-  const enemy = document.getElementById('bl-enemy').checked;
-  const out   = document.getElementById('bl-out');
-  out.className = 'out-txt running';
-  out.textContent = 'Simulando bucle...';
-  await new Promise(r => setTimeout(r, 280));
-
-  let lines = ['--- NOVA TECH UNI: MODO BUSQUEDA ACTIVO ---'];
-  let found = false;
-  for (let i = 1; i <= max; i++) {
-    const reading = (enemy && i === 3) ? 3500 : sv;
+async function runBuclesSim(){
+  const max=parseInt(document.getElementById('bl-max-sl').value);
+  const sv=parseInt(document.getElementById('bl-sv-sl').value);
+  const enemy=document.getElementById('bl-enemy').checked;
+  const out=document.getElementById('bl-out');
+  out.className='out-txt running';out.textContent='Simulando bucle...';
+  await new Promise(r=>setTimeout(r,250));
+  let lines=['--- NOVA TECH UNI: MODO BUSQUEDA ACTIVO ---'],found=false;
+  for(let i=1;i<=max;i++){
+    const reading=(enemy&&i===3)?3500:sv;
     lines.push(`Intento ${i}/${max} - Valor Sharp: ${reading}`);
-    if (reading > 3000) {
-      found = true;
+    if(reading>3000){
+      found=true;
       lines.push('!!! ENEMIGO LOCALIZADO !!! Atacando...');
-      lines.push('--------------------------------------------');
-      break;
+      lines.push('--------------------------------------------');break;
     }
     lines.push('Area despejada. Girando 45 grados...');
     lines.push('--------------------------------------------');
   }
-  if (!found) lines.push('Busqueda fallida. Modo defensa.');
-  out.className = 'out-txt ok';
-  out.textContent = lines.join('\n');
+  if(!found)lines.push('Busqueda fallida. Modo defensa.');
+  out.className='out-txt ok';out.textContent=lines.join('\n');
 }
 
-// ── FUNCIONES BT ──
-function updFnBt() {
-  const sel = document.getElementById('fn-bt-sel')?.value || 'F';
-  const map = {
-    F: { action:'motor(Speed, Speed)',   desc:'Adelante — ambas ruedas hacia adelante' },
-    B: { action:'motor(-Speed, -Speed)', desc:'Atrás — ambas ruedas hacia atrás'       },
-    L: { action:'motor(-Speed, Speed)',  desc:'Izquierda — izq atrás, der adelante'    },
-    R: { action:'motor(Speed, -Speed)',  desc:'Derecha — izq adelante, der atrás'      },
-    S: { action:'motor(0, 0)',           desc:'Stop — sin movimiento'                  }
+function updFnBt(){
+  const sel=document.getElementById('fn-bt-sel')?.value||'F';
+  const map={
+    F:{action:'motor(Speed, Speed)',  desc:'Adelante — ambas ruedas hacia adelante'},
+    B:{action:'motor(-Speed,-Speed)', desc:'Atrás — ambas ruedas hacia atrás'},
+    L:{action:'motor(-Speed, Speed)', desc:'Izquierda — izq atrás, der adelante'},
+    R:{action:'motor(Speed,-Speed)',  desc:'Derecha — izq adelante, der atrás'},
+    S:{action:'motor(0, 0)',          desc:'Stop — sin movimiento'}
   };
-  const m  = map[sel];
-  const st = document.getElementById('fn-bt-stack');
-  if (!st) return;
-  st.innerHTML =
-    fnCard('BT.read()',        `char recibida`,       `estado = '${sel}'`,  'var(--bt)')     +
-    fnCard('botonex()',        `estado == '${sel}'`,  `→ ${m.action}`,      'var(--fn)')     +
-    fnCard('motor(wa, wb)',    m.action,               m.desc,               'var(--auto)');
+  const m=map[sel],st=document.getElementById('fn-bt-stack');
+  if(!st)return;
+  st.innerHTML=
+    fnCard('BT.read()','char recibida',`estado = '${sel}'`,'var(--bt)')+
+    fnCard('botonex()',`estado == '${sel}'`,`→ ${m.action}`,'var(--fn)')+
+    fnCard('motor(wa,wb)',m.action,m.desc,'var(--auto)');
 }
 
-// ── FUNCIONES AUTO ──
-function updFnAuto() {
-  const s0 = parseInt(document.getElementById('fn-sl0')?.value || 0);
-  const s1 = parseInt(document.getElementById('fn-sl1')?.value || 2800);
-  const s2 = parseInt(document.getElementById('fn-sl2')?.value || 0);
-  const kp = parseFloat(document.getElementById('fn-kpsl')?.value || 0.8);
-  const s0El = document.getElementById('fn-s0');
-  const s1El = document.getElementById('fn-s1');
-  const s2El = document.getElementById('fn-s2');
-  const kpEl = document.getElementById('fn-kp');
-  if (s0El) s0El.textContent = s0;
-  if (s1El) s1El.textContent = s1;
-  if (s2El) s2El.textContent = s2;
-  if (kpEl) kpEl.textContent = kp.toFixed(1);
-
-  const error = s2 - s0;
-  const corr  = (kp * error * 0.05).toFixed(1);
-  const mL    = Math.min(255, Math.max(-255, Math.round(150 + parseFloat(corr))));
-  const mR    = Math.min(255, Math.max(-255, Math.round(150 - parseFloat(corr))));
-
-  const st = document.getElementById('fn-auto-stack');
-  if (!st) return;
-  st.innerHTML =
-    fnCard('leerSensoresDigital()', 'analogRead(×3)',
-           `detecciones[] = {${s0}, ${s1}, ${s2}}`,  'var(--auto)') +
-    fnCard(`pid_motor(${kp.toFixed(1)}, 0.2)`,
-           `error = ${s2} - ${s0} = ${error}`,
-           `float ajuste = ${corr}`,                  'var(--fn)')   +
-    fnCard(`motor(${mL}, ${mR})`,
-           `wa=${mL}, wb=${mR}`,
-           'void → señal eléctrica al ESP32',          'var(--green)');
+function updFnAuto(){
+  const s0=parseInt(document.getElementById('fn-sl0')?.value||0);
+  const s1=parseInt(document.getElementById('fn-sl1')?.value||2800);
+  const s2=parseInt(document.getElementById('fn-sl2')?.value||0);
+  const kp=parseFloat(document.getElementById('fn-kpsl')?.value||0.8);
+  const s0El=document.getElementById('fn-s0'),s1El=document.getElementById('fn-s1');
+  const s2El=document.getElementById('fn-s2'),kpEl=document.getElementById('fn-kp');
+  if(s0El)s0El.textContent=s0;if(s1El)s1El.textContent=s1;
+  if(s2El)s2El.textContent=s2;if(kpEl)kpEl.textContent=kp.toFixed(1);
+  const error=s2-s0,corr=(kp*error*0.05).toFixed(1);
+  const mL=Math.min(255,Math.max(-255,Math.round(150+parseFloat(corr))));
+  const mR=Math.min(255,Math.max(-255,Math.round(150-parseFloat(corr))));
+  const st=document.getElementById('fn-auto-stack');
+  if(!st)return;
+  st.innerHTML=
+    fnCard('leerSensoresDigital()','analogRead(×3)',`detecciones[] = {${s0},${s1},${s2}}`,'var(--auto)')+
+    fnCard(`pid_motor(${kp.toFixed(1)}, 0.2)`,`error = ${s2}-${s0} = ${error}`,`float ajuste = ${corr}`,'var(--fn)')+
+    fnCard(`motor(${mL}, ${mR})`,`wa=${mL}, wb=${mR}`,'void → señal al ESP32','var(--green)');
 }
 
 // ═══════════════════════════════════════════════════
@@ -1623,14 +2006,9 @@ function updFnAuto() {
 buildNav();
 buildContent();
 updProgress();
-setTimeout(() => {
-  updVarBt();
-  updVarAuto();
-  updAutoSim();
-  updFnBt();
-  updFnAuto();
-}, 150);
-
+setTimeout(()=>{
+  updVarBt();updVarAuto();updAutoSim();updFnBt();updFnAuto();
+},150);
 </script>
 </body>
 </html>
